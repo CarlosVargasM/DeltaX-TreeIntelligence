@@ -1,0 +1,6 @@
+# EarlyWarning — metodología y fuentes
+- [WMO-No. 1150](https://etrp.wmo.int/pluginfile.php/42254/mod_page/content/18/WMO-1150_multihazard-guidelines_en.pdf): pronóstico orientado a impactos, exposición y vulnerabilidad; matriz institucional disponible en DeltaX-Risk. No se emite aviso WMO.
+- [WFP Anticipatory Action](https://www.wfp.org/anticipatory-actions): disparador, protocolo, acción y responsables; no se presume umbral universal.
+- [Open-Meteo Forecast API](https://open-meteo.com/en/docs): pronóstico diario en UTC, precipitación acumulada, temperatura máxima y ráfaga máxima. API pública de evaluación; uso comercial requiere autorización. Hora de consulta no es hora de inicialización del modelo. El motor evalúa los días futuros; no emite alertas oficiales ni probabilidades calibradas.
+- Motor previo anticipatory-rule.mjs preservado e integrado; Panamá añadido. Las coordenadas son seleccionadas/declaradas y no equivalen a polígono oficial. [Nomenclatura territorial compartida](https://github.com/CarlosVargasM/DeltaX-AgroEconomy/blob/main/docs/designs/territorial-standard.json).
+- Pendiente integrar protocolos oficiales locales, límites con códigos oficiales, datos de exposición e impacto, y flujos de aviso autorizados. No inventar umbrales.

@@ -33,3 +33,5 @@ Ejecuta las pruebas locales con la biblioteca estándar de Python.
 ```sh
 python3 -m unittest discover -s tests -v
 ```
+
+[Metodología institucional](methodology.md). Motor de reglas y pronóstico en la terminal principal.

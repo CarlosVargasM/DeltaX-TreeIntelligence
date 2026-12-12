@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DeltaX | Acción anticipatoria</title>
+<link rel="stylesheet" href="style.css">
+<script type="module" src="app.mjs"></script>
+<script type="module" src="anticipatory-rule-ui.mjs"></script>
+</head>
+<body data-project="EarlyWarning" data-columns="territorio,amenaza,fecha,indicador,umbral,direccion,accion,fuente">
+<main>
+<header><img class="torogoz" src="torogoz.png" alt="Torogoz DeltaX"><div class="brand">Delta<span>X</span></div><h1>Acción anticipatoria</h1></header>
+<form>
+<p>Usa umbrales aprobados en cada fila. Dirección superior o inferior. La comparación incluye el valor de umbral.</p>
+<div class="controls">
+<label>País<select id="country"><option>El Salvador</option><option>República Dominicana</option><option>Perú</option></select></label>
+<label>Archivo de campo<input type="file" id="file" accept=".csv,text/csv" required></label>
+<button>Analizar</button>
+</div>
+<p>CSV UTF-8 separado por comas, con punto decimal. Encabezados <code>territorio,amenaza,fecha,indicador,umbral,direccion,accion,fuente</code>.</p>
+</form>
+<section aria-label="Resultados">
+<output aria-live="polite">Selecciona un archivo para comenzar.</output>
+<div class="scroll"><table hidden><thead></thead><tbody></tbody></table></div>
+<p><button id="download" disabled>Exportar resultados CSV</button></p>
+</section>
+<section aria-labelledby="rule-title"><h2 id="rule-title">Evaluación anticipatoria por territorio</h2><p>Registra un pronóstico o indicador y un umbral aprobado. No se emiten avisos oficiales ni se ordenan intervenciones automáticamente.</p><form id="rule-form"><div class="controls">
+<label>Territorio<input id="rule-territory" required></label><label>Amenaza<input id="rule-hazard" required></label><label>Unidad<input id="rule-unit" required></label>
+<label>Valor del indicador (opcional)<input id="rule-indicator" type="number" step="any"></label><label>Umbral aprobado<input id="rule-threshold" type="number" step="any" required></label><label>Dirección<select id="rule-direction"><option value="superior">Superior o igual</option><option value="inferior">Inferior o igual</option></select></label>
+<label>Emisión (ISO 8601, UTC)<input id="rule-issued" placeholder="2026-12-07T12:00:00Z" required></label><label>Vigencia hasta (UTC)<input id="rule-validUntil" required></label><label>Fecha prevista del evento (UTC)<input id="rule-event" required></label>
+<label>Fuente<input id="rule-source" required></label><label>Protocolo o referencia de aprobación<input id="rule-protocol" required></label><label>Acción prevista<input id="rule-action" required></label><label>Responsable de revisión<input id="rule-owner" required></label>
+<button type="submit">Evaluar regla</button></div></form><p><output id="rule-status" aria-live="polite"></output></p><button id="rule-export" type="button" disabled>Exportar evaluación</button></section>
+</main>
+</body>
+</html>

@@ -1,0 +1,16 @@
+name: EarlyWarning engine verification
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  tests:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: python -m unittest discover -s tests -v
+      - run: node --test tests/*.test.mjs
+      - run: node --check warning.mjs
+      - run: node --input-type=module -e "import {weather} from './weather-source.mjs';const r=await weather(13.64,-88.79,'precipitation_sum');if(!r.rows.some(x=>Number.isFinite(x.value)))throw Error('Sin pronóstico');console.log(r.rows.length,r.at)"
