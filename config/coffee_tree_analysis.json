@@ -1,0 +1,30 @@
+{
+  "review_date": "2026-12-19",
+  "primary_project": "DeltaX-CoffeeProbability",
+  "scope": "Árboles no cafetos de pilotos cafetaleros; los parques de Panamá mantienen su alcance independiente",
+  "models": [
+    {
+      "id": "caf2021",
+      "source": "https://doi.org/10.5281/zenodo.5862195",
+      "application": "Interacción de dosel y sombra, solo componentes arbóreos verificables"
+    },
+    {
+      "id": "dynacof",
+      "source": "https://github.com/VEZY/DynACof",
+      "application": "Crecimiento y biomasa de árboles de sombra, sujeto a parámetros y validación"
+    }
+  ],
+  "excluded": [
+    "logistic_cr_2024 aplicado a árboles no cafetos",
+    "embrapa_2025 aplicado a árboles no cafetos"
+  ],
+  "outputs": [
+    "conteo validado o candidatos",
+    "especie con evidencia",
+    "altura y dimensiones",
+    "sombra y cobertura"
+  ],
+  "status": "pending_model_validation",
+  "automatic_satellite_download": false,
+  "other_projects": "deferred"
+}
