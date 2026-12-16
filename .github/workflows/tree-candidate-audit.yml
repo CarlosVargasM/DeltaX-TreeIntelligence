@@ -1,0 +1,30 @@
+name: Panama crown candidate consistency audit
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/tree-candidate-audit.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install shapely
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh run download 49817321668 --name panama-exploratory-crown-candidates --dir candidates
+      - run: python validate_candidates.py candidates data/panama-monitoring-snapshot.geojson candidate-audit.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: candidate-audit
+          path: candidate-audit.json
+          if-no-files-found: error
