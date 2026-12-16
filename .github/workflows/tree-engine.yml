@@ -1,0 +1,17 @@
+name: Tree engine verification
+on:
+  push:
+    paths: ['tree_engine.py','tests/test_tree_engine.py','.github/workflows/tree-engine.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy scipy
+      - run: python -m unittest discover -s tests -p test_tree_engine.py
