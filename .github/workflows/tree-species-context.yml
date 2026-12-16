@@ -1,0 +1,23 @@
+name: Panama botanical occurrence context
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/tree-species-context.yml']
+permissions:
+  contents: read
+jobs:
+  context:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install shapely
+      - run: python species/context.py data/panama-monitoring-snapshot.geojson species-context.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: panama-species-context
+          path: species-context.json
+          if-no-files-found: error
