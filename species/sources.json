@@ -1,0 +1,40 @@
+{
+  "sources": [
+    {
+      "id": "avuelo-crowns",
+      "doi": "10.3334/ORNLDAAC/2517",
+      "url": "https://daac.ornl.gov/AVUELO/guides/TreeCrowns_Species_Panama.html",
+      "role": "training_reference",
+      "coverage": [
+        "Barro Colorado",
+        "San Lorenzo"
+      ],
+      "target_overlap": "none documented",
+      "access": "Earthdata login for download"
+    },
+    {
+      "id": "avuelo-metropolitano",
+      "url": "https://striresearch.si.edu/quantitative-forest-ecology/avuelo/",
+      "role": "target spectral imagery candidate",
+      "coverage": [
+        "Parque Metropolitano canopy crane"
+      ],
+      "target_overlap": "partial; exact footprint and asset pending"
+    },
+    {
+      "id": "stri-plots",
+      "url": "https://ctfs.si.edu/Public/Datasets/PanamaTreePlots/PanamaPlotInfo.php",
+      "role": "plot-level species context",
+      "coverage": [
+        "Parque Metropolitano"
+      ],
+      "target_overlap": "transect; not individual identification"
+    },
+    {
+      "id": "gbif",
+      "url": "https://api.gbif.org/v1/occurrence/search",
+      "role": "local occurrence context",
+      "target_overlap": "query required"
+    }
+  ]
+}
