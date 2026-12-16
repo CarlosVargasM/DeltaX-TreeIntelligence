@@ -41,7 +41,7 @@ def run(path,out):
                         with rasterio.open(url) as src:
                             if src.crs.to_epsg()!=3857 or src.count!=1: raise ValueError("Unexpected native grid")
                             clip=g.intersection(box(*src.bounds))
-                            if clip.is_empty: continue
+                            if clip.is_empty: raise ValueError("Tile does not intersect requested geometry")
                             w=from_bounds(*clip.bounds,transform=src.transform)
                             x0=max(0,math.floor(w.col_off));y0=max(0,math.floor(w.row_off))
                             x1=min(src.width,math.ceil(w.col_off+w.width));y1=min(src.height,math.ceil(w.row_off+w.height))
@@ -49,6 +49,7 @@ def run(path,out):
                             a=src.read(1,window=win,masked=True)
                             inside=geometry_mask([mapping(g)],out_shape=a.shape,transform=src.window_transform(win),invert=True)
                             valid=inside & ~np.ma.getmaskarray(a) & np.isfinite(a.data)
+                            if not valid.any(): raise ValueError("No valid observations inside scope")
                             if np.any(a.data[valid]<0): raise ValueError("Negative height")
                             db.execute("INSERT OR REPLACE INTO tile VALUES(?,?,?,?)",(key,url,str(src.crs),json.dumps(list(src.transform)[:6])))
                             db.execute("DELETE FROM height WHERE site=? AND tile=?",(site,key))
@@ -58,7 +59,10 @@ def run(path,out):
                 except Exception as exc:
                     db.rollback();failures+=1
                     db.execute("INSERT OR REPLACE INTO progress VALUES(?,?,?,?,?,?)",(site,key,"error",None,None,str(exc)));db.commit()
-    print("SQL integrity:",db.execute("PRAGMA integrity_check").fetchone())
+    integrity=db.execute("PRAGMA integrity_check").fetchone()
+    print("SQL integrity:",integrity)
+    if integrity != ("ok",): failures+=1
+    if {r[0] for r in db.execute("SELECT DISTINCT site FROM height WHERE valid=1")} != IDS: failures+=1
     print(db.execute("SELECT site,status,sum(expected),sum(valid) FROM progress GROUP BY site,status").fetchall())
     db.close()
     if failures: raise SystemExit(1)
