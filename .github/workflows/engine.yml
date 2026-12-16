@@ -1,5 +1,10 @@
 name: EarlyWarning engine verification
-on: [push, pull_request, workflow_dispatch]
+on:
+  workflow_dispatch:
+  push:
+    branches: [legacy-earlywarning-20261216]
+  pull_request:
+    branches: [legacy-earlywarning-20261216]
 permissions:
   contents: read
 jobs:
