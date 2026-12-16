@@ -24,7 +24,9 @@
     "altura y dimensiones",
     "sombra y cobertura"
   ],
-  "status": "pending_model_validation",
+  "status": "inventory_export_implemented_not_tested_native_agroforestry_components_pending",
   "automatic_satellite_download": false,
-  "other_projects": "deferred"
+  "other_projects": "deferred",
+  "inventory_module": "coffee_tree_inventory.py",
+  "shared_limitations_register": "https://github.com/CarlosVargasM/DeltaX-CoffeeProbability/blob/main/docs/implementation_limits.md"
 }
