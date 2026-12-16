@@ -1,0 +1,10 @@
+{
+  "source": "https://github.com/CarlosVargasM/DeltaX-EarthEngine/blob/main/pilots/panama_nov2026.geojson",
+  "blob_sha": "4ce437e12c1ccc304a0fd8c159f0097fe901e42a",
+  "ids": [
+    "PA-PNM-01",
+    "PA-ANCON-01",
+    "PA-BIOMUSEO-01"
+  ],
+  "status": "existing EarthEngine monitoring scopes, not verified legal boundaries"
+}
