@@ -1,0 +1,30 @@
+name: Panama exploratory crown segmentation
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/tree-canopy-segmentation.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  segment:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy scipy scikit-image pyproj affine
+      - name: Restore existing height SQL
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh run download 49799395769 --name canopy-panama-native-sql --dir archive
+      - run: python -u segment_canopy.py archive/canopy-panama.sqlite candidates
+      - uses: actions/upload-artifact@v4
+        with:
+          name: panama-exploratory-crown-candidates
+          path: candidates/
+          if-no-files-found: error
