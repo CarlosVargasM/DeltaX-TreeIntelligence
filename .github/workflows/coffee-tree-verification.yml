@@ -1,0 +1,17 @@
+name: Coffee tree inventory verification
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/coffee-tree-verification.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m unittest -v test_coffee_tree_inventory
