@@ -23,3 +23,19 @@ def analyze(height, inside, pixel_area_m2, min_height_m, separation_pixels):
         k=int(np.argmax(h[rr,cc]))
         points.append({"row":int(rr[k]),"col":int(cc[k]),"height_m":float(h[rr[k],cc[k]])})
     return {"observed_ha":float(valid.sum()*pixel_area_m2/10000),"canopy_ha":float(canopy.sum()*pixel_area_m2/10000),"mean_canopy_height_m":float(h[canopy].mean()) if canopy.any() else None,"candidate_count":len(points),"candidates":points}
+
+
+def georeference_candidates(candidates, transform, crs):
+    """Attach pixel-center coordinates in the supplied native CRS, without assuming WGS84."""
+    if not isinstance(crs,str) or not crs.strip():
+        raise ValueError("Explicit CRS required")
+    t=np.asarray(transform,dtype=float)
+    if t.shape!=(6,) or not np.isfinite(t).all():
+        raise ValueError("Invalid affine transform")
+    a,b,c,d,e,f=t
+    if a*e-b*d==0: raise ValueError("Singular affine transform")
+    result=[]
+    for p in candidates:
+        col,row=p["col"]+.5,p["row"]+.5
+        result.append({**p,"x":float(a*col+b*row+c),"y":float(d*col+e*row+f),"crs":crs,"classification":"candidate"})
+    return result
