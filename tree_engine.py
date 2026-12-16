@@ -39,3 +39,13 @@ def georeference_candidates(candidates, transform, crs):
         col,row=p["col"]+.5,p["row"]+.5
         result.append({**p,"x":float(a*col+b*row+c),"y":float(d*col+e*row+f),"crs":crs,"classification":"candidate"})
     return result
+
+
+def integrated_inventory(height, inside, pixel_area_m2, min_height_m, separation_pixels, transform, crs):
+    """Run existing detection and georeferencing together; retain model estimates."""
+    result=analyze(height,inside,pixel_area_m2,min_height_m,separation_pixels)
+    result["candidates"]=georeference_candidates(result["candidates"],transform,crs)
+    result["method"]="local canopy-height maxima"
+    result["parameters"]={"min_height_m":min_height_m,"separation_pixels":separation_pixels}
+    result["validated_tree_count"]=None
+    return result
