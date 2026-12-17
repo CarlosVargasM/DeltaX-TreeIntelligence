@@ -1,0 +1,3329 @@
+{
+  "date": "2026-12-17",
+  "scope": "Existing monitoring polygons, not legal park boundaries",
+  "count_method": "CHMv2 regional maxima/watershed candidates, not field census",
+  "source_runs": [
+    49799395769,
+    49811206511,
+    49817321668,
+    49819403949
+  ],
+  "age_reference": {
+    "source": "https://repository.si.edu/server/api/core/bitstreams/b85e2ce8-d697-49c1-81a6-f29a1f4fa6c4/content",
+    "citation": "O'Brien et al. Ecology 76(6), 1926–1939 (1995), Table 1, p. 1928",
+    "method": "Linear interpolation of published age-height points, seven canopy/emergent species, sustained mean+1SD growth. Scenarios only; species not assigned; no extrapolation outside table interval. No candidates removed. Not a confidence interval.",
+    "heights_m": [
+      5,
+      10,
+      20,
+      30
+    ],
+    "reference_species_age_years": [
+      [
+        "Alseis blackiana",
+        31,
+        71,
+        144,
+        195
+      ],
+      [
+        "Beilschmiedia pendula",
+        28,
+        67,
+        122,
+        152
+      ],
+      [
+        "Ocotea whitei",
+        11,
+        29,
+        66,
+        88
+      ],
+      [
+        "Prioria copaifera",
+        17,
+        44,
+        130,
+        150
+      ],
+      [
+        "Quararibea asterolepis",
+        26,
+        68,
+        133,
+        169
+      ],
+      [
+        "Tetragastris panamensis",
+        21,
+        55,
+        141,
+        195
+      ],
+      [
+        "Trichilia tuberculata",
+        34,
+        84,
+        161,
+        205
+      ]
+    ]
+  },
+  "sites": [
+    {
+      "site": "PA-ANCON-01",
+      "candidates": 2377,
+      "outside_scope": 0,
+      "boundary_candidates": 497,
+      "mean_candidate_height_m": 21.645771981489272,
+      "median_candidate_height_m": 22,
+      "median_segment_area_m2": 193.616997996578,
+      "total_segment_area_m2": 594575.8670307035,
+      "height_distribution": {
+        "1": 1,
+        "2": 1,
+        "4": 2,
+        "5": 3,
+        "6": 4,
+        "7": 6,
+        "8": 10,
+        "9": 16,
+        "10": 27,
+        "11": 20,
+        "12": 40,
+        "13": 59,
+        "14": 66,
+        "15": 81,
+        "16": 83,
+        "17": 125,
+        "18": 140,
+        "19": 169,
+        "20": 128,
+        "21": 172,
+        "22": 216,
+        "23": 137,
+        "24": 132,
+        "25": 148,
+        "26": 119,
+        "27": 44,
+        "28": 112,
+        "29": 90,
+        "30": 97,
+        "31": 38,
+        "32": 43,
+        "33": 20,
+        "34": 17,
+        "35": 3,
+        "36": 3,
+        "37": 1,
+        "38": 3,
+        "39": 1
+      },
+      "validated_tree_count": null,
+      "observed_ha": 60.634908692899415,
+      "candidates_per_observed_ha": 39.20184018151834,
+      "mean_segment_area_m2": 250.13709172515922,
+      "median_equivalent_crown_diameter_m": 15.700981446462253,
+      "positive_height_cover_pct": 98.05834293279486,
+      "age_reference": {
+        "covered_candidates": 2244,
+        "outside_reference_height_range": 133,
+        "weighted_mean_min_max_years": [
+          65.90695187165775,
+          160.23591800356505
+        ],
+        "by_height": [
+          {
+            "height_m": 1,
+            "count": 1,
+            "age_scenarios_years": null
+          },
+          {
+            "height_m": 2,
+            "count": 1,
+            "age_scenarios_years": null
+          },
+          {
+            "height_m": 4,
+            "count": 2,
+            "age_scenarios_years": null
+          },
+          {
+            "height_m": 5,
+            "count": 3,
+            "age_scenarios_years": [
+              {
+                "species": "Alseis blackiana",
+                "age_years": 31
+              },
+              {
+                "species": "Beilschmiedia pendula",
+                "age_years": 28
+              },
+              {
+                "species": "Ocotea whitei",
+                "age_years": 11
+              },
+              {
+                "species": "Prioria copaifera",
+                "age_years": 17
+              },
+              {
+                "species": "Quararibea asterolepis",
+                "age_years": 26
+              },
+              {
+                "species": "Tetragastris panamensis",
+                "age_years": 21
+              },
+              {
+                "species": "Trichilia tuberculata",
+                "age_years": 34
+              }
+            ],
+            "reference_range_years": [
+              11,
+              34
+            ]
+          },
+          {
+            "height_m": 6,
+            "count": 4,
+            "age_scenarios_years": [
+              {
+                "species": "Alseis blackiana",
+                "age_years": 39
+              },
+              {
+                "species": "Beilschmiedia pendula",
+                "age_years": 35.8
+              },
+              {
+                "species": "Ocotea whitei",
+                "age_years": 14.6
+              },
+              {
+                "species": "Prioria copaifera",
+                "age_years": 22.4
+              },
+              {
+                "species": "Quararibea asterolepis",
+                "age_years": 34.4
+              },
+              {
+                "species": "Tetragastris panamensis",
+                "age_years": 27.8
+              },
+              {
+                "species": "Trichilia tuberculata",
+                "age_years": 44
+              }
+            ],
+            "reference_range_years": [
+              14.6,
+              44
+            ]
+          },
+          {
+            "height_m": 7,
+            "count": 6,
+            "age_scenarios_years": [
+              {
+                "species": "Alseis blackiana",
+                "age_years": 47
+              },
+              {
+                "species": "Beilschmiedia pendula",
+                "age_years": 43.6
+              },
+              {
+                "species": "Ocotea whitei",
+                "age_years": 18.2
+              },
+              {
+                "species": "Prioria copaifera",
+                "age_years": 27.8
+              },
+              {
+                "species": "Quararibea asterolepis",
+                "age_years": 42.8
+              },
+              {
+                "species": "Tetragastris panamensis",
+                "age_years": 34.6
+              },
+              {
+                "species": "Trichilia tuberculata",
+                "age_years": 54
+              }
+            ],
+            "reference_range_years": [
+              18.2,
+              54
+            ]
+          },
+          {
+            "height_m": 8,
+            "count": 10,
+            "age_scenarios_years": [
+              {
+                "species": "Alseis blackiana",
+                "age_years": 55
+              },
+              {
+                "species": "Beilschmiedia pendula",
+                "age_years": 51.4
+              },
+              {
+                "species": "Ocotea whitei",
+                "age_years": 21.8
+              },
+              {
+                "species": "Prioria copaifera",
+                "age_years": 33.2
+              },
+              {
+                "species": "Quararibea asterolepis",
+                "age_years": 51.2
+              },
+              {
+                "species": "Tetragastris panamensis",
+                "age_years": 41.4
+              },
+              {
+                "species": "Trichilia tuberculata",
+                "age_years": 64
+              }
+            ],
+            "reference_range_years": [
+              21.8,
+              64
+            ]
+          },
+          {
+            "height_m": 9,
+            "count": 16,
+            "age_scenarios_years": [
+              {
+                "species": "Alseis blackiana",
+                "age_years": 63
+              },
+              {
+                "species": "Beilschmiedia pendula",
+                "age_years": 59.2
+              },
+              {
+                "species": "Ocotea whitei",
+                "age_years": 25.4
+              },
+              {
+                "species": "Prioria copaifera",
+                "age_years": 38.6
+              },
+              {
+                "species": "Quararibea asterolepis",
+                "age_years": 59.6
+              },
+              {
+                "species": "Tetragastris panamensis",
+                "age_years": 48.2
+              },
+              {
+                "species": "Trichilia tuberculata",
+                "age_years": 74
+              }
+            ],
+            "reference_range_years": [
+              25.4,
+              74
+            ]
+          },
+          {
+            "height_m": 10,
+            "count": 27,
+            "age_scenarios_years": [
+              {
+                "species": "Alseis blackiana",
+                "age_years": 71
+              },
+              {
+                "species": "Beilschmiedia pendula",
+                "age_years": 67
+              },
+              {
+                "species": "Ocotea whitei",
+                "age_years": 29
+              },
+              {
+                "species": "Prioria copaifera",
+                "age_years": 44
+              },
+              {
+                "species": "Quararibea asterolepis",
+                "age_years": 68
+              },
+              {
+                "species": "Tetragastris panamensis",
+                "age_years": 55
+              },
+              {
+                "species": "Trichilia tuberculata",
+                "age_years": 84
+              }
+            ],
+            "reference_range_years": [
+              29,
+              84
+            ]
+          },
+          {
+            "height_m": 11,
+            "count": 20,
+            "age_scenarios_years": [
+              {
+                "species": "Alseis blackiana",
+                "age_years": 78.3
+              },
+              {
+                "species": "Beilschmiedia pendula",
+                "age_years": 72.5
+              },
+              {
+                "species": "Ocotea whitei",
+                "age_years": 32.7
+              },
+              {
+                "species": "Prioria copaifera",
+                "age_years": 52.6
+              },
+              {
+                "species": "Quararibea asterolepis",
+                "age_years": 74.5
+              },
+              {
+                "species": "Tetragastris panamensis",
+                "age_years": 63.6
+              },
+              {
+                "species": "Trichilia tuberculata",
+                "age_years": 91.7
+              }
+            ],
+            "reference_range_years": [
+              32.7,
+              91.7
+            ]
+          },
+          {
+            "height_m": 12,
+            "count": 40,
+            "age_scenarios_years": [
+              {
+                "species": "Alseis blackiana",
+                "age_years": 85.6
+              },
+              {
+                "species": "Beilschmiedia pendula",
+                "age_years": 78
+              },
+              {
+                "species": "Ocotea whitei",
+                "age_years": 36.4
+              },
+              {
+                "species": "Prioria copaifera",
+                "age_years": 61.2
+              },
+              {
+                "species": "Quararibea asterolepis",
+                "age_years": 81
+              },
+              {
+                "species": "Tetragastris panamensis",
+                "age_years": 72.2
+              },
+              {
+                "species": "Trichilia tuberculata",
+                "age_years": 99.4
+              }
+            ],
+            "reference_range_years": [
+              36.4,
+              99.4
+            ]
+          },
+          {
+            "height_m": 13,
+            "count": 59,
+            "age_scenarios_years": [
+              {
+                "species": "Alseis blackiana",
+                "age_years": 92.9
+              },
+              {
+                "species": "Beilschmiedia pendula",
+                "age_years": 83.5
+              },
+              {
+                "species": "Ocotea whitei",
+                "age_years": 40.1
+              },
+              {
+                "species": "Prioria copaifera",
+                "age_years": 69.8
+              },
+              {
+                "species": "Quararibea asterolepis",
+                "age_years": 87.5
+              },
+              {
+                "species": "Tetragastris panamensis",
+                "age_years": 80.8
+              },
+              {
+                "species": "Trichilia tuberculata",
+                "age_years": 107.1
+              }
+            ],
+            "reference_range_years": [
+              40.1,
+              107.1
+            ]
+          },
+          {
+            "height_m": 14,
+            "count": 66,
+            "age_scenarios_years": [
+              {
+                "species": "Alseis blackiana",
+                "age_years": 100.2
+              },
+              {
+                "species": "Beilschmiedia pendula",
+                "age_years": 89
+              },
+              {
+                "species": "Ocotea whitei",
+                "age_years": 43.8
+              },
+              {
+                "species": "Prioria copaifera",
+                "age_years": 78.4
+              },
+              {
+                "species": "Quararibea asterolepis",
+                "age_years": 94
+              },
+              {
+                "species": "Tetragastris panamensis",
+                "age_years": 89.4
+              },
+              {
+                "species": "Trichilia tuberculata",
+                "age_years": 114.8
+              }
+            ],
+            "reference_range_years": [
+              43.8,
+              114.8
+            ]
+          },
+          {
+            "height_m": 15,
+            "count": 81,
+            "age_scenarios_years": [
+              {
+                "species": "Alseis blackiana",
+                "age_years": 107.5
+              },
+              {
+                "species": "Beilschmiedia pendula",
+                "age_years": 94.5
+              },
+              {
+                "species": "Ocotea whitei",
+                "age_years": 47.5
+              },
+              {
+                "species": "Prioria copaifera",
+                "age_years": 87
+              },
+              {
+                "species": "Quararibea asterolepis",
+                "age_years": 100.5
+              },
+              {
+                "species": "Tetragastris panamensis",
+                "age_years": 98
+              },
+              {
+                "species": "Trichilia tuberculata",
+                "age_years": 122.5
+              }
+            ],
+            "reference_range_years": [
+              47.5,
+              122.5
+            ]
+          },
+          {
+            "height_m": 16,
+            "count": 83,
+            "age_scenarios_years": [
+              {
+                "species": "Alseis blackiana",
+                "age_years": 114.8
+              },
+              {
+                "species": "Beilschmiedia pendula",
+                "age_years": 100
+              },
+              {
+                "species": "Ocotea whitei",
+                "age_years": 51.2
+              },
+              {
+                "species": "Prioria copaifera",
+                "age_years": 95.6
+              },
+              {
+                "species": "Quararibea asterolepis",
+                "age_years": 107
+              },
+              {
+                "species": "Tetragastris panamensis",
+                "age_years": 106.6
+              },
+              {
+                "species": "Trichilia tuberculata",
+                "age_years": 130.2
+              }
+            ],
+            "reference_range_years": [
+              51.2,
+              130.2
+            ]
+          },
+          {
+            "height_m": 17,
+            "count": 125,
+            "age_scenarios_years": [
+              {
+                "species": "Alseis blackiana",
+                "age_years": 122.1
+              },
+              {
+                "species": "Beilschmiedia pendula",
+                "age_years": 105.5
+              },
+              {
+                "species": "Ocotea whitei",
+                "age_years": 54.9
+              },
+              {
+                "species": "Prioria copaifera",
+                "age_years": 104.2
+              },
+              {
+                "species": "Quararibea asterolepis",
+                "age_years": 113.5
+              },
+              {
+                "species": "Tetragastris panamensis",
+                "age_years": 115.2
+              },
+              {
+                "species": "Trichilia tuberculata",
+                "age_years": 137.9
+              }
+            ],
+            "reference_range_years": [
+              54.9,
+              137.9
+            ]
+          },
+          {
+            "height_m": 18,
+            "count": 140,
+            "age_scenarios_years": [
+              {
+                "species": "Alseis blackiana",
+                "age_years": 129.4
+              },
+              {
+                "species": "Beilschmiedia pendula",
+                "age_years": 111
+              },
+              {
+                "species": "Ocotea whitei",
+                "age_years": 58.6
+              },
+              {
+                "species": "Prioria copaifera",
+                "age_years": 112.8
+              },
+              {
+                "species": "Quararibea asterolepis",
+                "age_years": 120
+              },
+              {
+                "species": "Tetragastris panamensis",
+                "age_years": 123.8
+              },
+              {
+                "species": "Trichilia tuberculata",
+                "age_years": 145.6
+              }
+            ],
+            "reference_range_years": [
+              58.6,
+              145.6
+            ]
+          },
+          {
+            "height_m": 19,
+            "count": 169,
+            "age_scenarios_years": [
+              {
+                "species": "Alseis blackiana",
+                "age_years": 136.7
+              },
+              {
+                "species": "Beilschmiedia pendula",
+                "age_years": 116.5
+              },
+              {
+                "species": "Ocotea whitei",
+                "age_years": 62.3
+              },
+              {
+                "species": "Prioria copaifera",
+                "age_years": 121.4
+              },
+              {
+                "species": "Quararibea asterolepis",
+                "age_years": 126.5
+              },
+              {
+                "species": "Tetragastris panamensis",
+                "age_years": 132.4
+              },
+              {
+                "species": "Trichilia tuberculata",
+                "age_years": 153.3
+              }
+            ],
+            "reference_range_years": [
+              62.3,
+              153.3
+            ]
+          },
+          {
+            "height_m": 20,
+            "count": 128,
+            "age_scenarios_years": [
+              {
+                "species": "Alseis blackiana",
+                "age_years": 144
+              },
+              {
+                "species": "Beilschmiedia pendula",
+                "age_years": 122
+              },
+              {
+                "species": "Ocotea whitei",
+                "age_years": 66
+              },
+              {
+                "species": "Prioria copaifera",
+                "age_years": 130
+              },
+              {
+                "species": "Quararibea asterolepis",
+                "age_years": 133
+              },
+              {
+                "species": "Tetragastris panamensis",
+                "age_years": 141
+              },
+              {
+                "species": "Trichilia tuberculata",
+                "age_years": 161
+              }
+            ],
+            "reference_range_years": [
+              66,
+              161
+            ]
+          },
+          {
+            "height_m": 21,
+            "count": 172,
+            "age_scenarios_years": [
+              {
+                "species": "Alseis blackiana",
+                "age_years": 149.1
+              },
+              {
+                "species": "Beilschmiedia pendula",
+                "age_years": 125
+              },
+              {
+                "species": "Ocotea whitei",
+                "age_years": 68.2
+              },
+              {
+                "species": "Prioria copaifera",
+                "age_years": 132
+              },
+              {
+                "species": "Quararibea asterolepis",
+                "age_years": 136.6
+              },
+              {
+                "species": "Tetragastris panamensis",
+                "age_years": 146.4
+              },
+              {
+                "species": "Trichilia tuberculata",
+                "age_years": 165.4
+              }
+            ],
+            "reference_range_years": [
+              68.2,
+              165.4
+            ]
+          },
+          {
+            "height_m": 22,
+            "count": 216,
+            "age_scenarios_years": [
+              {
+                "species": "Alseis blackiana",
+                "age_years": 154.2
+              },
+              {
+                "species": "Beilschmiedia pendula",
+                "age_years": 128
+              },
+              {
+                "species": "Ocotea whitei",
+                "age_years": 70.4
+              },
+              {
+                "species": "Prioria copaifera",
+                "age_years": 134
+              },
+              {
+                "species": "Quararibea asterolepis",
+                "age_years": 140.2
+              },
+              {
+                "species": "Tetragastris panamensis",
+                "age_years": 151.8
+              },
+              {
+                "species": "Trichilia tuberculata",
+                "age_years": 169.8
+              }
+            ],
+            "reference_range_years": [
+              70.4,
+              169.8
+            ]
+          },
+          {
+            "height_m": 23,
+            "count": 137,
+            "age_scenarios_years": [
+              {
+                "species": "Alseis blackiana",
+                "age_years": 159.3
+              },
+              {
+                "species": "Beilschmiedia pendula",
+                "age_years": 131
+              },
+              {
+                "species": "Ocotea whitei",
+                "age_years": 72.6
+              },
+              {
+                "species": "Prioria copaifera",
+                "age_years": 136
+              },
+              {
+                "species": "Quararibea asterolepis",
+                "age_years": 143.8
+              },
+              {
+                "species": "Tetragastris panamensis",
+                "age_years": 157.2
+              },
+              {
+                "species": "Trichilia tuberculata",
+                "age_years": 174.2
+              }
+            ],
+            "reference_range_years": [
+              72.6,
+              174.2
+            ]
+          },
+          {
+            "height_m": 24,
+            "count": 132,
+            "age_scenarios_years": [
+              {
+                "species": "Alseis blackiana",
+                "age_years": 164.4
+              },
+              {
+                "species": "Beilschmiedia pendula",
+                "age_years": 134
+              },
+              {
+                "species": "Ocotea whitei",
+                "age_years": 74.8
+              },
+              {
+                "species": "Prioria copaifera",
+                "age_years": 138
+              },
+              {
+                "species": "Quararibea asterolepis",
+                "age_years": 147.4
+              },
+              {
+                "species": "Tetragastris panamensis",
+                "age_years": 162.6
+              },
+              {
+                "species": "Trichilia tuberculata",
+                "age_years": 178.6
+              }
+            ],
+            "reference_range_years": [
+              74.8,
+              178.6
+            ]
+          },
+          {
+            "height_m": 25,
+            "count": 148,
+            "age_scenarios_years": [
+              {
+                "species": "Alseis blackiana",
+                "age_years": 169.5
+              },
+              {
+                "species": "Beilschmiedia pendula",
+                "age_years": 137
+              },
+              {
+                "species": "Ocotea whitei",
+                "age_years": 77
+              },
+              {
+                "species": "Prioria copaifera",
+                "age_years": 140
+              },
+              {
+                "species": "Quararibea asterolepis",
+                "age_years": 151
+              },
+              {
+                "species": "Tetragastris panamensis",
+                "age_years": 168
+              },
+              {
+                "species": "Trichilia tuberculata",
+                "age_years": 183
+              }
+            ],
+            "reference_range_years": [
+              77,
+              183
+            ]
+          },
+          {
+            "height_m": 26,
+            "count": 119,
+            "age_scenarios_years": [
+              {
+                "species": "Alseis blackiana",
+                "age_years": 174.6
+              },
+              {
+                "species": "Beilschmiedia pendula",
+                "age_years": 140
+              },
+              {
+                "species": "Ocotea whitei",
+                "age_years": 79.2
+              },
+              {
+                "species": "Prioria copaifera",
+                "age_years": 142
+              },
+              {
+                "species": "Quararibea asterolepis",
+                "age_years": 154.6
+              },
+              {
+                "species": "Tetragastris panamensis",
+                "age_years": 173.4
+              },
+              {
+                "species": "Trichilia tuberculata",
+                "age_years": 187.4
+              }
+            ],
+            "reference_range_years": [
+              79.2,
+              187.4
+            ]
+          },
+          {
+            "height_m": 27,
+            "count": 44,
+            "age_scenarios_years": [
+              {
+                "species": "Alseis blackiana",
+                "age_years": 179.7
+              },
+              {
+                "species": "Beilschmiedia pendula",
+                "age_years": 143
+              },
+              {
+                "species": "Ocotea whitei",
+                "age_years": 81.4
+              },
+              {
+                "species": "Prioria copaifera",
+                "age_years": 144
+              },
+              {
+                "species": "Quararibea asterolepis",
+                "age_years": 158.2
+              },
+              {
+                "species": "Tetragastris panamensis",
+                "age_years": 178.8
+              },
+              {
+                "species": "Trichilia tuberculata",
+                "age_years": 191.8
+              }
+            ],
+            "reference_range_years": [
+              81.4,
+              191.8
+            ]
+          },
+          {
+            "height_m": 28,
+            "count": 112,
+            "age_scenarios_years": [
+              {
+                "species": "Alseis blackiana",
+                "age_years": 184.8
+              },
+              {
+                "species": "Beilschmiedia pendula",
+                "age_years": 146
+              },
+              {
+                "species": "Ocotea whitei",
+                "age_years": 83.6
+              },
+              {
+                "species": "Prioria copaifera",
+                "age_years": 146
+              },
+              {
+                "species": "Quararibea asterolepis",
+                "age_years": 161.8
+              },
+              {
+                "species": "Tetragastris panamensis",
+                "age_years": 184.2
+              },
+              {
+                "species": "Trichilia tuberculata",
+                "age_years": 196.2
+              }
+            ],
+            "reference_range_years": [
+              83.6,
+              196.2
+            ]
+          },
+          {
+            "height_m": 29,
+            "count": 90,
+            "age_scenarios_years": [
+              {
+                "species": "Alseis blackiana",
+                "age_years": 189.9
+              },
+              {
+                "species": "Beilschmiedia pendula",
+                "age_years": 149
+              },
+              {
+                "species": "Ocotea whitei",
+                "age_years": 85.8
+              },
+              {
+                "species": "Prioria copaifera",
+                "age_years": 148
+              },
+              {
+                "species": "Quararibea asterolepis",
+                "age_years": 165.4
+              },
+              {
+                "species": "Tetragastris panamensis",
+                "age_years": 189.6
+              },
+              {
+                "species": "Trichilia tuberculata",
+                "age_years": 200.6
+              }
+            ],
+            "reference_range_years": [
+              85.8,
+              200.6
+            ]
+          },
+          {
+            "height_m": 30,
+            "count": 97,
+            "age_scenarios_years": [
+              {
+                "species": "Alseis blackiana",
+                "age_years": 195
+              },
+              {
+                "species": "Beilschmiedia pendula",
+                "age_years": 152
+              },
+              {
+                "species": "Ocotea whitei",
+                "age_years": 88
+              },
+              {
+                "species": "Prioria copaifera",
+                "age_years": 150
+              },
+              {
+                "species": "Quararibea asterolepis",
+                "age_years": 169
+              },
+              {
+                "species": "Tetragastris panamensis",
+                "age_years": 195
+              },
+              {
+                "species": "Trichilia tuberculata",
+                "age_years": 205
+              }
+            ],
+            "reference_range_years": [
+              88,
+              205
+            ]
+          },
+          {
+            "height_m": 31,
+            "count": 38,
+            "age_scenarios_years": null
+          },
+          {
+            "height_m": 32,
+            "count": 43,
+            "age_scenarios_years": null
+          },
+          {
+            "height_m": 33,
+            "count": 20,
+            "age_scenarios_years": null
+          },
+          {
+            "height_m": 34,
+            "count": 17,
+            "age_scenarios_years": null
+          },
+          {
+            "height_m": 35,
+            "count": 3,
+            "age_scenarios_years": null
+          },
+          {
+            "height_m": 36,
+            "count": 3,
+            "age_scenarios_years": null
+          },
+          {
+            "height_m": 37,
+            "count": 1,
+            "age_scenarios_years": null
+          },
+          {
+            "height_m": 38,
+            "count": 3,
+            "age_scenarios_years": null
+          },
+          {
+            "height_m": 39,
+            "count": 1,
+            "age_scenarios_years": null
+          }
+        ]
+      },
+      "local_species_context": {
+        "source": "https://fliphtml5.com/eebm/105231/",
+        "locator": "Plan de manejo, Gaceta Oficial 30613 D, pp. 27–28, 16 septiembre 2026",
+        "documented": [
+          "Annona hayesii",
+          "Annona spraguei",
+          "Schefflera morototoni",
+          "Attalea butyracea",
+          "Roystonea regia",
+          "Roystonea oleracea",
+          "Tectona grandis"
+        ],
+        "flora_species_reported": 212
+      },
+      "individual_species_assignment": null,
+      "individual_age_assignment": null
+    },
+    {
+      "site": "PA-BIOMUSEO-01",
+      "candidates": 221,
+      "outside_scope": 0,
+      "boundary_candidates": 69,
+      "mean_candidate_height_m": 12.46606334841629,
+      "median_candidate_height_m": 12,
+      "median_segment_area_m2": 164.59382823389024,
+      "total_segment_area_m2": 57937.129424096085,
+      "height_distribution": {
+        "1": 6,
+        "2": 5,
+        "3": 4,
+        "4": 9,
+        "5": 15,
+        "6": 11,
+        "7": 9,
+        "8": 10,
+        "9": 12,
+        "10": 13,
+        "11": 12,
+        "12": 5,
+        "13": 16,
+        "14": 5,
+        "15": 13,
+        "16": 15,
+        "17": 10,
+        "18": 14,
+        "19": 8,
+        "20": 3,
+        "21": 1,
+        "22": 7,
+        "23": 8,
+        "24": 2,
+        "25": 1,
+        "26": 3,
+        "28": 2,
+        "31": 1,
+        "33": 1
+      },
+      "validated_tree_count": null,
+      "observed_ha": 10.885068267190038,
+      "candidates_per_observed_ha": 20.303042165214713,
+      "mean_segment_area_m2": 262.158956670118,
+      "median_equivalent_crown_diameter_m": 14.47644192910454,
+      "positive_height_cover_pct": 53.22624351262103,
+      "age_reference": {
+        "covered_candidates": 195,
+        "outside_reference_height_range": 26,
+        "weighted_mean_min_max_years": [
+          41.27538461538462,
+          107.17794871794872
+        ],
+        "by_height": [
+          {
+            "height_m": 1,
+            "count": 6,
+            "age_scenarios_years": null
+          },
+          {
+            "height_m": 2,
+            "count": 5,
+            "age_scenarios_years": null
+          },
+          {
+            "height_m": 3,
+            "count": 4,
+            "age_scenarios_years": null
+          },
+          {
+            "height_m": 4,
+            "count": 9,
+            "age_scenarios_years": null
+          },
+          {
+            "height_m": 5,
+            "count": 15,
+            "age_scenarios_years": [
+              {
+                "species": "Alseis blackiana",
+                "age_years": 31
+              },
+              {
+                "species": "Beilschmiedia pendula",
+                "age_years": 28
+              },
+              {
+                "species": "Ocotea whitei",
+                "age_years": 11
+              },
+              {
+                "species": "Prioria copaifera",
+                "age_years": 17
+              },
+              {
+                "species": "Quararibea asterolepis",
+                "age_years": 26
+              },
+              {
+                "species": "Tetragastris panamensis",
+                "age_years": 21
+              },
+              {
+                "species": "Trichilia tuberculata",
+                "age_years": 34
+              }
+            ],
+            "reference_range_years": [
+              11,
+              34
+            ]
+          },
+          {
+            "height_m": 6,
+            "count": 11,
+            "age_scenarios_years": [
+              {
+                "species": "Alseis blackiana",
+                "age_years": 39
+              },
+              {
+                "species": "Beilschmiedia pendula",
+                "age_years": 35.8
+              },
+              {
+                "species": "Ocotea whitei",
+                "age_years": 14.6
+              },
+              {
+                "species": "Prioria copaifera",
+                "age_years": 22.4
+              },
+              {
+                "species": "Quararibea asterolepis",
+                "age_years": 34.4
+              },
+              {
+                "species": "Tetragastris panamensis",
+                "age_years": 27.8
+              },
+              {
+                "species": "Trichilia tuberculata",
+                "age_years": 44
+              }
+            ],
+            "reference_range_years": [
+              14.6,
+              44
+            ]
+          },
+          {
+            "height_m": 7,
+            "count": 9,
+            "age_scenarios_years": [
+              {
+                "species": "Alseis blackiana",
+                "age_years": 47
+              },
+              {
+                "species": "Beilschmiedia pendula",
+                "age_years": 43.6
+              },
+              {
+                "species": "Ocotea whitei",
+                "age_years": 18.2
+              },
+              {
+                "species": "Prioria copaifera",
+                "age_years": 27.8
+              },
+              {
+                "species": "Quararibea asterolepis",
+                "age_years": 42.8
+              },
+              {
+                "species": "Tetragastris panamensis",
+                "age_years": 34.6
+              },
+              {
+                "species": "Trichilia tuberculata",
+                "age_years": 54
+              }
+            ],
+            "reference_range_years": [
+              18.2,
+              54
+            ]
+          },
+          {
+            "height_m": 8,
+            "count": 10,
+            "age_scenarios_years": [
+              {
+                "species": "Alseis blackiana",
+                "age_years": 55
+              },
+              {
+                "species": "Beilschmiedia pendula",
+                "age_years": 51.4
+              },
+              {
+                "species": "Ocotea whitei",
+                "age_years": 21.8
+              },
+              {
+                "species": "Prioria copaifera",
+                "age_years": 33.2
+              },
+              {
+                "species": "Quararibea asterolepis",
+                "age_years": 51.2
+              },
+              {
+                "species": "Tetragastris panamensis",
+                "age_years": 41.4
+              },
+              {
+                "species": "Trichilia tuberculata",
+                "age_years": 64
+              }
+            ],
+            "reference_range_years": [
+              21.8,
+              64
+            ]
+          },
+          {
+            "height_m": 9,
+            "count": 12,
+            "age_scenarios_years": [
+              {
+                "species": "Alseis blackiana",
+                "age_years": 63
+              },
+              {
+                "species": "Beilschmiedia pendula",
+                "age_years": 59.2
+              },
+              {
+                "species": "Ocotea whitei",
+                "age_years": 25.4
+              },
+              {
+                "species": "Prioria copaifera",
+                "age_years": 38.6
+              },
+              {
+                "species": "Quararibea asterolepis",
+                "age_years": 59.6
+              },
+              {
+                "species": "Tetragastris panamensis",
+                "age_years": 48.2
+              },
+              {
+                "species": "Trichilia tuberculata",
+                "age_years": 74
+              }
+            ],
+            "reference_range_years": [
+              25.4,
+              74
+            ]
+          },
+          {
+            "height_m": 10,
+            "count": 13,
+            "age_scenarios_years": [
+              {
+                "species": "Alseis blackiana",
+                "age_years": 71
+              },
+              {
+                "species": "Beilschmiedia pendula",
+                "age_years": 67
+              },
+              {
+                "species": "Ocotea whitei",
+                "age_years": 29
+              },
+              {
+                "species": "Prioria copaifera",
+                "age_years": 44
+              },
+              {
+                "species": "Quararibea asterolepis",
+                "age_years": 68
+              },
+              {
+                "species": "Tetragastris panamensis",
+                "age_years": 55
+              },
+              {
+                "species": "Trichilia tuberculata",
+                "age_years": 84
+              }
+            ],
+            "reference_range_years": [
+              29,
+              84
+            ]
+          },
+          {
+            "height_m": 11,
+            "count": 12,
+            "age_scenarios_years": [
+              {
+                "species": "Alseis blackiana",
+                "age_years": 78.3
+              },
+              {
+                "species": "Beilschmiedia pendula",
+                "age_years": 72.5
+              },
+              {
+                "species": "Ocotea whitei",
+                "age_years": 32.7
+              },
+              {
+                "species": "Prioria copaifera",
+                "age_years": 52.6
+              },
+              {
+                "species": "Quararibea asterolepis",
+                "age_years": 74.5
+              },
+              {
+                "species": "Tetragastris panamensis",
+                "age_years": 63.6
+              },
+              {
+                "species": "Trichilia tuberculata",
+                "age_years": 91.7
+              }
+            ],
+            "reference_range_years": [
+              32.7,
+              91.7
+            ]
+          },
+          {
+            "height_m": 12,
+            "count": 5,
+            "age_scenarios_years": [
+              {
+                "species": "Alseis blackiana",
+                "age_years": 85.6
+              },
+              {
+                "species": "Beilschmiedia pendula",
+                "age_years": 78
+              },
+              {
+                "species": "Ocotea whitei",
+                "age_years": 36.4
+              },
+              {
+                "species": "Prioria copaifera",
+                "age_years": 61.2
+              },
+              {
+                "species": "Quararibea asterolepis",
+                "age_years": 81
+              },
+              {
+                "species": "Tetragastris panamensis",
+                "age_years": 72.2
+              },
+              {
+                "species": "Trichilia tuberculata",
+                "age_years": 99.4
+              }
+            ],
+            "reference_range_years": [
+              36.4,
+              99.4
+            ]
+          },
+          {
+            "height_m": 13,
+            "count": 16,
+            "age_scenarios_years": [
+              {
+                "species": "Alseis blackiana",
+                "age_years": 92.9
+              },
+              {
+                "species": "Beilschmiedia pendula",
+                "age_years": 83.5
+              },
+              {
+                "species": "Ocotea whitei",
+                "age_years": 40.1
+              },
+              {
+                "species": "Prioria copaifera",
+                "age_years": 69.8
+              },
+              {
+                "species": "Quararibea asterolepis",
+                "age_years": 87.5
+              },
+              {
+                "species": "Tetragastris panamensis",
+                "age_years": 80.8
+              },
+              {
+                "species": "Trichilia tuberculata",
+                "age_years": 107.1
+              }
+            ],
+            "reference_range_years": [
+              40.1,
+              107.1
+            ]
+          },
+          {
+            "height_m": 14,
+            "count": 5,
+            "age_scenarios_years": [
+              {
+                "species": "Alseis blackiana",
+                "age_years": 100.2
+              },
+              {
+                "species": "Beilschmiedia pendula",
+                "age_years": 89
+              },
+              {
+                "species": "Ocotea whitei",
+                "age_years": 43.8
+              },
+              {
+                "species": "Prioria copaifera",
+                "age_years": 78.4
+              },
+              {
+                "species": "Quararibea asterolepis",
+                "age_years": 94
+              },
+              {
+                "species": "Tetragastris panamensis",
+                "age_years": 89.4
+              },
+              {
+                "species": "Trichilia tuberculata",
+                "age_years": 114.8
+              }
+            ],
+            "reference_range_years": [
+              43.8,
+              114.8
+            ]
+          },
+          {
+            "height_m": 15,
+            "count": 13,
+            "age_scenarios_years": [
+              {
+                "species": "Alseis blackiana",
+                "age_years": 107.5
+              },
+              {
+                "species": "Beilschmiedia pendula",
+                "age_years": 94.5
+              },
+              {
+                "species": "Ocotea whitei",
+                "age_years": 47.5
+              },
+              {
+                "species": "Prioria copaifera",
+                "age_years": 87
+              },
+              {
+                "species": "Quararibea asterolepis",
+                "age_years": 100.5
+              },
+              {
+                "species": "Tetragastris panamensis",
+                "age_years": 98
+              },
+              {
+                "species": "Trichilia tuberculata",
+                "age_years": 122.5
+              }
+            ],
+            "reference_range_years": [
+              47.5,
+              122.5
+            ]
+          },
+          {
+            "height_m": 16,
+            "count": 15,
+            "age_scenarios_years": [
+              {
+                "species": "Alseis blackiana",
+                "age_years": 114.8
+              },
+              {
+                "species": "Beilschmiedia pendula",
+                "age_years": 100
+              },
+              {
+                "species": "Ocotea whitei",
+                "age_years": 51.2
+              },
+              {
+                "species": "Prioria copaifera",
+                "age_years": 95.6
+              },
+              {
+                "species": "Quararibea asterolepis",
+                "age_years": 107
+              },
+              {
+                "species": "Tetragastris panamensis",
+                "age_years": 106.6
+              },
+              {
+                "species": "Trichilia tuberculata",
+                "age_years": 130.2
+              }
+            ],
+            "reference_range_years": [
+              51.2,
+              130.2
+            ]
+          },
+          {
+            "height_m": 17,
+            "count": 10,
+            "age_scenarios_years": [
+              {
+                "species": "Alseis blackiana",
+                "age_years": 122.1
+              },
+              {
+                "species": "Beilschmiedia pendula",
+                "age_years": 105.5
+              },
+              {
+                "species": "Ocotea whitei",
+                "age_years": 54.9
+              },
+              {
+                "species": "Prioria copaifera",
+                "age_years": 104.2
+              },
+              {
+                "species": "Quararibea asterolepis",
+                "age_years": 113.5
+              },
+              {
+                "species": "Tetragastris panamensis",
+                "age_years": 115.2
+              },
+              {
+                "species": "Trichilia tuberculata",
+                "age_years": 137.9
+              }
+            ],
+            "reference_range_years": [
+              54.9,
+              137.9
+            ]
+          },
+          {
+            "height_m": 18,
+            "count": 14,
+            "age_scenarios_years": [
+              {
+                "species": "Alseis blackiana",
+                "age_years": 129.4
+              },
+              {
+                "species": "Beilschmiedia pendula",
+                "age_years": 111
+              },
+              {
+                "species": "Ocotea whitei",
+                "age_years": 58.6
+              },
+              {
+                "species": "Prioria copaifera",
+                "age_years": 112.8
+              },
+              {
+                "species": "Quararibea asterolepis",
+                "age_years": 120
+              },
+              {
+                "species": "Tetragastris panamensis",
+                "age_years": 123.8
+              },
+              {
+                "species": "Trichilia tuberculata",
+                "age_years": 145.6
+              }
+            ],
+            "reference_range_years": [
+              58.6,
+              145.6
+            ]
+          },
+          {
+            "height_m": 19,
+            "count": 8,
+            "age_scenarios_years": [
+              {
+                "species": "Alseis blackiana",
+                "age_years": 136.7
+              },
+              {
+                "species": "Beilschmiedia pendula",
+                "age_years": 116.5
+              },
+              {
+                "species": "Ocotea whitei",
+                "age_years": 62.3
+              },
+              {
+                "species": "Prioria copaifera",
+                "age_years": 121.4
+              },
+              {
+                "species": "Quararibea asterolepis",
+                "age_years": 126.5
+              },
+              {
+                "species": "Tetragastris panamensis",
+                "age_years": 132.4
+              },
+              {
+                "species": "Trichilia tuberculata",
+                "age_years": 153.3
+              }
+            ],
+            "reference_range_years": [
+              62.3,
+              153.3
+            ]
+          },
+          {
+            "height_m": 20,
+            "count": 3,
+            "age_scenarios_years": [
+              {
+                "species": "Alseis blackiana",
+                "age_years": 144
+              },
+              {
+                "species": "Beilschmiedia pendula",
+                "age_years": 122
+              },
+              {
+                "species": "Ocotea whitei",
+                "age_years": 66
+              },
+              {
+                "species": "Prioria copaifera",
+                "age_years": 130
+              },
+              {
+                "species": "Quararibea asterolepis",
+                "age_years": 133
+              },
+              {
+                "species": "Tetragastris panamensis",
+                "age_years": 141
+              },
+              {
+                "species": "Trichilia tuberculata",
+                "age_years": 161
+              }
+            ],
+            "reference_range_years": [
+              66,
+              161
+            ]
+          },
+          {
+            "height_m": 21,
+            "count": 1,
+            "age_scenarios_years": [
+              {
+                "species": "Alseis blackiana",
+                "age_years": 149.1
+              },
+              {
+                "species": "Beilschmiedia pendula",
+                "age_years": 125
+              },
+              {
+                "species": "Ocotea whitei",
+                "age_years": 68.2
+              },
+              {
+                "species": "Prioria copaifera",
+                "age_years": 132
+              },
+              {
+                "species": "Quararibea asterolepis",
+                "age_years": 136.6
+              },
+              {
+                "species": "Tetragastris panamensis",
+                "age_years": 146.4
+              },
+              {
+                "species": "Trichilia tuberculata",
+                "age_years": 165.4
+              }
+            ],
+            "reference_range_years": [
+              68.2,
+              165.4
+            ]
+          },
+          {
+            "height_m": 22,
+            "count": 7,
+            "age_scenarios_years": [
+              {
+                "species": "Alseis blackiana",
+                "age_years": 154.2
+              },
+              {
+                "species": "Beilschmiedia pendula",
+                "age_years": 128
+              },
+              {
+                "species": "Ocotea whitei",
+                "age_years": 70.4
+              },
+              {
+                "species": "Prioria copaifera",
+                "age_years": 134
+              },
+              {
+                "species": "Quararibea asterolepis",
+                "age_years": 140.2
+              },
+              {
+                "species": "Tetragastris panamensis",
+                "age_years": 151.8
+              },
+              {
+                "species": "Trichilia tuberculata",
+                "age_years": 169.8
+              }
+            ],
+            "reference_range_years": [
+              70.4,
+              169.8
+            ]
+          },
+          {
+            "height_m": 23,
+            "count": 8,
+            "age_scenarios_years": [
+              {
+                "species": "Alseis blackiana",
+                "age_years": 159.3
+              },
+              {
+                "species": "Beilschmiedia pendula",
+                "age_years": 131
+              },
+              {
+                "species": "Ocotea whitei",
+                "age_years": 72.6
+              },
+              {
+                "species": "Prioria copaifera",
+                "age_years": 136
+              },
+              {
+                "species": "Quararibea asterolepis",
+                "age_years": 143.8
+              },
+              {
+                "species": "Tetragastris panamensis",
+                "age_years": 157.2
+              },
+              {
+                "species": "Trichilia tuberculata",
+                "age_years": 174.2
+              }
+            ],
+            "reference_range_years": [
+              72.6,
+              174.2
+            ]
+          },
+          {
+            "height_m": 24,
+            "count": 2,
+            "age_scenarios_years": [
+              {
+                "species": "Alseis blackiana",
+                "age_years": 164.4
+              },
+              {
+                "species": "Beilschmiedia pendula",
+                "age_years": 134
+              },
+              {
+                "species": "Ocotea whitei",
+                "age_years": 74.8
+              },
+              {
+                "species": "Prioria copaifera",
+                "age_years": 138
+              },
+              {
+                "species": "Quararibea asterolepis",
+                "age_years": 147.4
+              },
+              {
+                "species": "Tetragastris panamensis",
+                "age_years": 162.6
+              },
+              {
+                "species": "Trichilia tuberculata",
+                "age_years": 178.6
+              }
+            ],
+            "reference_range_years": [
+              74.8,
+              178.6
+            ]
+          },
+          {
+            "height_m": 25,
+            "count": 1,
+            "age_scenarios_years": [
+              {
+                "species": "Alseis blackiana",
+                "age_years": 169.5
+              },
+              {
+                "species": "Beilschmiedia pendula",
+                "age_years": 137
+              },
+              {
+                "species": "Ocotea whitei",
+                "age_years": 77
+              },
+              {
+                "species": "Prioria copaifera",
+                "age_years": 140
+              },
+              {
+                "species": "Quararibea asterolepis",
+                "age_years": 151
+              },
+              {
+                "species": "Tetragastris panamensis",
+                "age_years": 168
+              },
+              {
+                "species": "Trichilia tuberculata",
+                "age_years": 183
+              }
+            ],
+            "reference_range_years": [
+              77,
+              183
+            ]
+          },
+          {
+            "height_m": 26,
+            "count": 3,
+            "age_scenarios_years": [
+              {
+                "species": "Alseis blackiana",
+                "age_years": 174.6
+              },
+              {
+                "species": "Beilschmiedia pendula",
+                "age_years": 140
+              },
+              {
+                "species": "Ocotea whitei",
+                "age_years": 79.2
+              },
+              {
+                "species": "Prioria copaifera",
+                "age_years": 142
+              },
+              {
+                "species": "Quararibea asterolepis",
+                "age_years": 154.6
+              },
+              {
+                "species": "Tetragastris panamensis",
+                "age_years": 173.4
+              },
+              {
+                "species": "Trichilia tuberculata",
+                "age_years": 187.4
+              }
+            ],
+            "reference_range_years": [
+              79.2,
+              187.4
+            ]
+          },
+          {
+            "height_m": 28,
+            "count": 2,
+            "age_scenarios_years": [
+              {
+                "species": "Alseis blackiana",
+                "age_years": 184.8
+              },
+              {
+                "species": "Beilschmiedia pendula",
+                "age_years": 146
+              },
+              {
+                "species": "Ocotea whitei",
+                "age_years": 83.6
+              },
+              {
+                "species": "Prioria copaifera",
+                "age_years": 146
+              },
+              {
+                "species": "Quararibea asterolepis",
+                "age_years": 161.8
+              },
+              {
+                "species": "Tetragastris panamensis",
+                "age_years": 184.2
+              },
+              {
+                "species": "Trichilia tuberculata",
+                "age_years": 196.2
+              }
+            ],
+            "reference_range_years": [
+              83.6,
+              196.2
+            ]
+          },
+          {
+            "height_m": 31,
+            "count": 1,
+            "age_scenarios_years": null
+          },
+          {
+            "height_m": 33,
+            "count": 1,
+            "age_scenarios_years": null
+          }
+        ]
+      },
+      "local_species_context": {
+        "source": "https://miambiente.gob.pa/proyecto-conjunto-fortalece-conservacion-de-arboles-del-parque-del-biomuseo-en-amador/",
+        "locator": "22 abril 2026",
+        "documented": [
+          "Ficus insipida",
+          "Tabebuia rosea",
+          "Enterolobium cyclocarpum",
+          "Sterculia apetala",
+          "Swietenia macrophylla",
+          "Tabebuia guayacan"
+        ]
+      },
+      "individual_species_assignment": null,
+      "individual_age_assignment": null
+    },
+    {
+      "site": "PA-PNM-01",
+      "candidates": 7418,
+      "outside_scope": 0,
+      "boundary_candidates": 593,
+      "mean_candidate_height_m": 25.218118091129686,
+      "median_candidate_height_m": 26,
+      "median_segment_area_m2": 207.39590791263618,
+      "total_segment_area_m2": 2055686.9537518236,
+      "height_distribution": {
+        "1": 5,
+        "2": 7,
+        "3": 4,
+        "4": 6,
+        "5": 10,
+        "6": 11,
+        "7": 15,
+        "8": 24,
+        "9": 23,
+        "10": 59,
+        "11": 63,
+        "12": 72,
+        "13": 77,
+        "14": 102,
+        "15": 124,
+        "16": 157,
+        "17": 168,
+        "18": 202,
+        "19": 258,
+        "20": 264,
+        "21": 304,
+        "22": 454,
+        "23": 352,
+        "24": 365,
+        "25": 461,
+        "26": 458,
+        "27": 247,
+        "28": 478,
+        "29": 557,
+        "30": 516,
+        "31": 276,
+        "32": 382,
+        "33": 218,
+        "34": 341,
+        "35": 146,
+        "36": 152,
+        "37": 31,
+        "38": 13,
+        "39": 14,
+        "43": 1,
+        "44": 1
+      },
+      "validated_tree_count": null,
+      "observed_ha": 207.97769397386952,
+      "candidates_per_observed_ha": 35.66728651646654,
+      "mean_segment_area_m2": 277.1214550757379,
+      "median_equivalent_crown_diameter_m": 16.250066811266365,
+      "positive_height_cover_pct": 98.84170338046452,
+      "age_reference": {
+        "covered_candidates": 5821,
+        "outside_reference_height_range": 1597,
+        "weighted_mean_min_max_years": [
+          71.23721010135715,
+          171.05758460745574
+        ],
+        "by_height": [
+          {
+            "height_m": 1,
+            "count": 5,
+            "age_scenarios_years": null
+          },
+          {
+            "height_m": 2,
+            "count": 7,
+            "age_scenarios_years": null
+          },
+          {
+            "height_m": 3,
+            "count": 4,
+            "age_scenarios_years": null
+          },
+          {
+            "height_m": 4,
+            "count": 6,
+            "age_scenarios_years": null
+          },
+          {
+            "height_m": 5,
+            "count": 10,
+            "age_scenarios_years": [
+              {
+                "species": "Alseis blackiana",
+                "age_years": 31
+              },
+              {
+                "species": "Beilschmiedia pendula",
+                "age_years": 28
+              },
+              {
+                "species": "Ocotea whitei",
+                "age_years": 11
+              },
+              {
+                "species": "Prioria copaifera",
+                "age_years": 17
+              },
+              {
+                "species": "Quararibea asterolepis",
+                "age_years": 26
+              },
+              {
+                "species": "Tetragastris panamensis",
+                "age_years": 21
+              },
+              {
+                "species": "Trichilia tuberculata",
+                "age_years": 34
+              }
+            ],
+            "reference_range_years": [
+              11,
+              34
+            ]
+          },
+          {
+            "height_m": 6,
+            "count": 11,
+            "age_scenarios_years": [
+              {
+                "species": "Alseis blackiana",
+                "age_years": 39
+              },
+              {
+                "species": "Beilschmiedia pendula",
+                "age_years": 35.8
+              },
+              {
+                "species": "Ocotea whitei",
+                "age_years": 14.6
+              },
+              {
+                "species": "Prioria copaifera",
+                "age_years": 22.4
+              },
+              {
+                "species": "Quararibea asterolepis",
+                "age_years": 34.4
+              },
+              {
+                "species": "Tetragastris panamensis",
+                "age_years": 27.8
+              },
+              {
+                "species": "Trichilia tuberculata",
+                "age_years": 44
+              }
+            ],
+            "reference_range_years": [
+              14.6,
+              44
+            ]
+          },
+          {
+            "height_m": 7,
+            "count": 15,
+            "age_scenarios_years": [
+              {
+                "species": "Alseis blackiana",
+                "age_years": 47
+              },
+              {
+                "species": "Beilschmiedia pendula",
+                "age_years": 43.6
+              },
+              {
+                "species": "Ocotea whitei",
+                "age_years": 18.2
+              },
+              {
+                "species": "Prioria copaifera",
+                "age_years": 27.8
+              },
+              {
+                "species": "Quararibea asterolepis",
+                "age_years": 42.8
+              },
+              {
+                "species": "Tetragastris panamensis",
+                "age_years": 34.6
+              },
+              {
+                "species": "Trichilia tuberculata",
+                "age_years": 54
+              }
+            ],
+            "reference_range_years": [
+              18.2,
+              54
+            ]
+          },
+          {
+            "height_m": 8,
+            "count": 24,
+            "age_scenarios_years": [
+              {
+                "species": "Alseis blackiana",
+                "age_years": 55
+              },
+              {
+                "species": "Beilschmiedia pendula",
+                "age_years": 51.4
+              },
+              {
+                "species": "Ocotea whitei",
+                "age_years": 21.8
+              },
+              {
+                "species": "Prioria copaifera",
+                "age_years": 33.2
+              },
+              {
+                "species": "Quararibea asterolepis",
+                "age_years": 51.2
+              },
+              {
+                "species": "Tetragastris panamensis",
+                "age_years": 41.4
+              },
+              {
+                "species": "Trichilia tuberculata",
+                "age_years": 64
+              }
+            ],
+            "reference_range_years": [
+              21.8,
+              64
+            ]
+          },
+          {
+            "height_m": 9,
+            "count": 23,
+            "age_scenarios_years": [
+              {
+                "species": "Alseis blackiana",
+                "age_years": 63
+              },
+              {
+                "species": "Beilschmiedia pendula",
+                "age_years": 59.2
+              },
+              {
+                "species": "Ocotea whitei",
+                "age_years": 25.4
+              },
+              {
+                "species": "Prioria copaifera",
+                "age_years": 38.6
+              },
+              {
+                "species": "Quararibea asterolepis",
+                "age_years": 59.6
+              },
+              {
+                "species": "Tetragastris panamensis",
+                "age_years": 48.2
+              },
+              {
+                "species": "Trichilia tuberculata",
+                "age_years": 74
+              }
+            ],
+            "reference_range_years": [
+              25.4,
+              74
+            ]
+          },
+          {
+            "height_m": 10,
+            "count": 59,
+            "age_scenarios_years": [
+              {
+                "species": "Alseis blackiana",
+                "age_years": 71
+              },
+              {
+                "species": "Beilschmiedia pendula",
+                "age_years": 67
+              },
+              {
+                "species": "Ocotea whitei",
+                "age_years": 29
+              },
+              {
+                "species": "Prioria copaifera",
+                "age_years": 44
+              },
+              {
+                "species": "Quararibea asterolepis",
+                "age_years": 68
+              },
+              {
+                "species": "Tetragastris panamensis",
+                "age_years": 55
+              },
+              {
+                "species": "Trichilia tuberculata",
+                "age_years": 84
+              }
+            ],
+            "reference_range_years": [
+              29,
+              84
+            ]
+          },
+          {
+            "height_m": 11,
+            "count": 63,
+            "age_scenarios_years": [
+              {
+                "species": "Alseis blackiana",
+                "age_years": 78.3
+              },
+              {
+                "species": "Beilschmiedia pendula",
+                "age_years": 72.5
+              },
+              {
+                "species": "Ocotea whitei",
+                "age_years": 32.7
+              },
+              {
+                "species": "Prioria copaifera",
+                "age_years": 52.6
+              },
+              {
+                "species": "Quararibea asterolepis",
+                "age_years": 74.5
+              },
+              {
+                "species": "Tetragastris panamensis",
+                "age_years": 63.6
+              },
+              {
+                "species": "Trichilia tuberculata",
+                "age_years": 91.7
+              }
+            ],
+            "reference_range_years": [
+              32.7,
+              91.7
+            ]
+          },
+          {
+            "height_m": 12,
+            "count": 72,
+            "age_scenarios_years": [
+              {
+                "species": "Alseis blackiana",
+                "age_years": 85.6
+              },
+              {
+                "species": "Beilschmiedia pendula",
+                "age_years": 78
+              },
+              {
+                "species": "Ocotea whitei",
+                "age_years": 36.4
+              },
+              {
+                "species": "Prioria copaifera",
+                "age_years": 61.2
+              },
+              {
+                "species": "Quararibea asterolepis",
+                "age_years": 81
+              },
+              {
+                "species": "Tetragastris panamensis",
+                "age_years": 72.2
+              },
+              {
+                "species": "Trichilia tuberculata",
+                "age_years": 99.4
+              }
+            ],
+            "reference_range_years": [
+              36.4,
+              99.4
+            ]
+          },
+          {
+            "height_m": 13,
+            "count": 77,
+            "age_scenarios_years": [
+              {
+                "species": "Alseis blackiana",
+                "age_years": 92.9
+              },
+              {
+                "species": "Beilschmiedia pendula",
+                "age_years": 83.5
+              },
+              {
+                "species": "Ocotea whitei",
+                "age_years": 40.1
+              },
+              {
+                "species": "Prioria copaifera",
+                "age_years": 69.8
+              },
+              {
+                "species": "Quararibea asterolepis",
+                "age_years": 87.5
+              },
+              {
+                "species": "Tetragastris panamensis",
+                "age_years": 80.8
+              },
+              {
+                "species": "Trichilia tuberculata",
+                "age_years": 107.1
+              }
+            ],
+            "reference_range_years": [
+              40.1,
+              107.1
+            ]
+          },
+          {
+            "height_m": 14,
+            "count": 102,
+            "age_scenarios_years": [
+              {
+                "species": "Alseis blackiana",
+                "age_years": 100.2
+              },
+              {
+                "species": "Beilschmiedia pendula",
+                "age_years": 89
+              },
+              {
+                "species": "Ocotea whitei",
+                "age_years": 43.8
+              },
+              {
+                "species": "Prioria copaifera",
+                "age_years": 78.4
+              },
+              {
+                "species": "Quararibea asterolepis",
+                "age_years": 94
+              },
+              {
+                "species": "Tetragastris panamensis",
+                "age_years": 89.4
+              },
+              {
+                "species": "Trichilia tuberculata",
+                "age_years": 114.8
+              }
+            ],
+            "reference_range_years": [
+              43.8,
+              114.8
+            ]
+          },
+          {
+            "height_m": 15,
+            "count": 124,
+            "age_scenarios_years": [
+              {
+                "species": "Alseis blackiana",
+                "age_years": 107.5
+              },
+              {
+                "species": "Beilschmiedia pendula",
+                "age_years": 94.5
+              },
+              {
+                "species": "Ocotea whitei",
+                "age_years": 47.5
+              },
+              {
+                "species": "Prioria copaifera",
+                "age_years": 87
+              },
+              {
+                "species": "Quararibea asterolepis",
+                "age_years": 100.5
+              },
+              {
+                "species": "Tetragastris panamensis",
+                "age_years": 98
+              },
+              {
+                "species": "Trichilia tuberculata",
+                "age_years": 122.5
+              }
+            ],
+            "reference_range_years": [
+              47.5,
+              122.5
+            ]
+          },
+          {
+            "height_m": 16,
+            "count": 157,
+            "age_scenarios_years": [
+              {
+                "species": "Alseis blackiana",
+                "age_years": 114.8
+              },
+              {
+                "species": "Beilschmiedia pendula",
+                "age_years": 100
+              },
+              {
+                "species": "Ocotea whitei",
+                "age_years": 51.2
+              },
+              {
+                "species": "Prioria copaifera",
+                "age_years": 95.6
+              },
+              {
+                "species": "Quararibea asterolepis",
+                "age_years": 107
+              },
+              {
+                "species": "Tetragastris panamensis",
+                "age_years": 106.6
+              },
+              {
+                "species": "Trichilia tuberculata",
+                "age_years": 130.2
+              }
+            ],
+            "reference_range_years": [
+              51.2,
+              130.2
+            ]
+          },
+          {
+            "height_m": 17,
+            "count": 168,
+            "age_scenarios_years": [
+              {
+                "species": "Alseis blackiana",
+                "age_years": 122.1
+              },
+              {
+                "species": "Beilschmiedia pendula",
+                "age_years": 105.5
+              },
+              {
+                "species": "Ocotea whitei",
+                "age_years": 54.9
+              },
+              {
+                "species": "Prioria copaifera",
+                "age_years": 104.2
+              },
+              {
+                "species": "Quararibea asterolepis",
+                "age_years": 113.5
+              },
+              {
+                "species": "Tetragastris panamensis",
+                "age_years": 115.2
+              },
+              {
+                "species": "Trichilia tuberculata",
+                "age_years": 137.9
+              }
+            ],
+            "reference_range_years": [
+              54.9,
+              137.9
+            ]
+          },
+          {
+            "height_m": 18,
+            "count": 202,
+            "age_scenarios_years": [
+              {
+                "species": "Alseis blackiana",
+                "age_years": 129.4
+              },
+              {
+                "species": "Beilschmiedia pendula",
+                "age_years": 111
+              },
+              {
+                "species": "Ocotea whitei",
+                "age_years": 58.6
+              },
+              {
+                "species": "Prioria copaifera",
+                "age_years": 112.8
+              },
+              {
+                "species": "Quararibea asterolepis",
+                "age_years": 120
+              },
+              {
+                "species": "Tetragastris panamensis",
+                "age_years": 123.8
+              },
+              {
+                "species": "Trichilia tuberculata",
+                "age_years": 145.6
+              }
+            ],
+            "reference_range_years": [
+              58.6,
+              145.6
+            ]
+          },
+          {
+            "height_m": 19,
+            "count": 258,
+            "age_scenarios_years": [
+              {
+                "species": "Alseis blackiana",
+                "age_years": 136.7
+              },
+              {
+                "species": "Beilschmiedia pendula",
+                "age_years": 116.5
+              },
+              {
+                "species": "Ocotea whitei",
+                "age_years": 62.3
+              },
+              {
+                "species": "Prioria copaifera",
+                "age_years": 121.4
+              },
+              {
+                "species": "Quararibea asterolepis",
+                "age_years": 126.5
+              },
+              {
+                "species": "Tetragastris panamensis",
+                "age_years": 132.4
+              },
+              {
+                "species": "Trichilia tuberculata",
+                "age_years": 153.3
+              }
+            ],
+            "reference_range_years": [
+              62.3,
+              153.3
+            ]
+          },
+          {
+            "height_m": 20,
+            "count": 264,
+            "age_scenarios_years": [
+              {
+                "species": "Alseis blackiana",
+                "age_years": 144
+              },
+              {
+                "species": "Beilschmiedia pendula",
+                "age_years": 122
+              },
+              {
+                "species": "Ocotea whitei",
+                "age_years": 66
+              },
+              {
+                "species": "Prioria copaifera",
+                "age_years": 130
+              },
+              {
+                "species": "Quararibea asterolepis",
+                "age_years": 133
+              },
+              {
+                "species": "Tetragastris panamensis",
+                "age_years": 141
+              },
+              {
+                "species": "Trichilia tuberculata",
+                "age_years": 161
+              }
+            ],
+            "reference_range_years": [
+              66,
+              161
+            ]
+          },
+          {
+            "height_m": 21,
+            "count": 304,
+            "age_scenarios_years": [
+              {
+                "species": "Alseis blackiana",
+                "age_years": 149.1
+              },
+              {
+                "species": "Beilschmiedia pendula",
+                "age_years": 125
+              },
+              {
+                "species": "Ocotea whitei",
+                "age_years": 68.2
+              },
+              {
+                "species": "Prioria copaifera",
+                "age_years": 132
+              },
+              {
+                "species": "Quararibea asterolepis",
+                "age_years": 136.6
+              },
+              {
+                "species": "Tetragastris panamensis",
+                "age_years": 146.4
+              },
+              {
+                "species": "Trichilia tuberculata",
+                "age_years": 165.4
+              }
+            ],
+            "reference_range_years": [
+              68.2,
+              165.4
+            ]
+          },
+          {
+            "height_m": 22,
+            "count": 454,
+            "age_scenarios_years": [
+              {
+                "species": "Alseis blackiana",
+                "age_years": 154.2
+              },
+              {
+                "species": "Beilschmiedia pendula",
+                "age_years": 128
+              },
+              {
+                "species": "Ocotea whitei",
+                "age_years": 70.4
+              },
+              {
+                "species": "Prioria copaifera",
+                "age_years": 134
+              },
+              {
+                "species": "Quararibea asterolepis",
+                "age_years": 140.2
+              },
+              {
+                "species": "Tetragastris panamensis",
+                "age_years": 151.8
+              },
+              {
+                "species": "Trichilia tuberculata",
+                "age_years": 169.8
+              }
+            ],
+            "reference_range_years": [
+              70.4,
+              169.8
+            ]
+          },
+          {
+            "height_m": 23,
+            "count": 352,
+            "age_scenarios_years": [
+              {
+                "species": "Alseis blackiana",
+                "age_years": 159.3
+              },
+              {
+                "species": "Beilschmiedia pendula",
+                "age_years": 131
+              },
+              {
+                "species": "Ocotea whitei",
+                "age_years": 72.6
+              },
+              {
+                "species": "Prioria copaifera",
+                "age_years": 136
+              },
+              {
+                "species": "Quararibea asterolepis",
+                "age_years": 143.8
+              },
+              {
+                "species": "Tetragastris panamensis",
+                "age_years": 157.2
+              },
+              {
+                "species": "Trichilia tuberculata",
+                "age_years": 174.2
+              }
+            ],
+            "reference_range_years": [
+              72.6,
+              174.2
+            ]
+          },
+          {
+            "height_m": 24,
+            "count": 365,
+            "age_scenarios_years": [
+              {
+                "species": "Alseis blackiana",
+                "age_years": 164.4
+              },
+              {
+                "species": "Beilschmiedia pendula",
+                "age_years": 134
+              },
+              {
+                "species": "Ocotea whitei",
+                "age_years": 74.8
+              },
+              {
+                "species": "Prioria copaifera",
+                "age_years": 138
+              },
+              {
+                "species": "Quararibea asterolepis",
+                "age_years": 147.4
+              },
+              {
+                "species": "Tetragastris panamensis",
+                "age_years": 162.6
+              },
+              {
+                "species": "Trichilia tuberculata",
+                "age_years": 178.6
+              }
+            ],
+            "reference_range_years": [
+              74.8,
+              178.6
+            ]
+          },
+          {
+            "height_m": 25,
+            "count": 461,
+            "age_scenarios_years": [
+              {
+                "species": "Alseis blackiana",
+                "age_years": 169.5
+              },
+              {
+                "species": "Beilschmiedia pendula",
+                "age_years": 137
+              },
+              {
+                "species": "Ocotea whitei",
+                "age_years": 77
+              },
+              {
+                "species": "Prioria copaifera",
+                "age_years": 140
+              },
+              {
+                "species": "Quararibea asterolepis",
+                "age_years": 151
+              },
+              {
+                "species": "Tetragastris panamensis",
+                "age_years": 168
+              },
+              {
+                "species": "Trichilia tuberculata",
+                "age_years": 183
+              }
+            ],
+            "reference_range_years": [
+              77,
+              183
+            ]
+          },
+          {
+            "height_m": 26,
+            "count": 458,
+            "age_scenarios_years": [
+              {
+                "species": "Alseis blackiana",
+                "age_years": 174.6
+              },
+              {
+                "species": "Beilschmiedia pendula",
+                "age_years": 140
+              },
+              {
+                "species": "Ocotea whitei",
+                "age_years": 79.2
+              },
+              {
+                "species": "Prioria copaifera",
+                "age_years": 142
+              },
+              {
+                "species": "Quararibea asterolepis",
+                "age_years": 154.6
+              },
+              {
+                "species": "Tetragastris panamensis",
+                "age_years": 173.4
+              },
+              {
+                "species": "Trichilia tuberculata",
+                "age_years": 187.4
+              }
+            ],
+            "reference_range_years": [
+              79.2,
+              187.4
+            ]
+          },
+          {
+            "height_m": 27,
+            "count": 247,
+            "age_scenarios_years": [
+              {
+                "species": "Alseis blackiana",
+                "age_years": 179.7
+              },
+              {
+                "species": "Beilschmiedia pendula",
+                "age_years": 143
+              },
+              {
+                "species": "Ocotea whitei",
+                "age_years": 81.4
+              },
+              {
+                "species": "Prioria copaifera",
+                "age_years": 144
+              },
+              {
+                "species": "Quararibea asterolepis",
+                "age_years": 158.2
+              },
+              {
+                "species": "Tetragastris panamensis",
+                "age_years": 178.8
+              },
+              {
+                "species": "Trichilia tuberculata",
+                "age_years": 191.8
+              }
+            ],
+            "reference_range_years": [
+              81.4,
+              191.8
+            ]
+          },
+          {
+            "height_m": 28,
+            "count": 478,
+            "age_scenarios_years": [
+              {
+                "species": "Alseis blackiana",
+                "age_years": 184.8
+              },
+              {
+                "species": "Beilschmiedia pendula",
+                "age_years": 146
+              },
+              {
+                "species": "Ocotea whitei",
+                "age_years": 83.6
+              },
+              {
+                "species": "Prioria copaifera",
+                "age_years": 146
+              },
+              {
+                "species": "Quararibea asterolepis",
+                "age_years": 161.8
+              },
+              {
+                "species": "Tetragastris panamensis",
+                "age_years": 184.2
+              },
+              {
+                "species": "Trichilia tuberculata",
+                "age_years": 196.2
+              }
+            ],
+            "reference_range_years": [
+              83.6,
+              196.2
+            ]
+          },
+          {
+            "height_m": 29,
+            "count": 557,
+            "age_scenarios_years": [
+              {
+                "species": "Alseis blackiana",
+                "age_years": 189.9
+              },
+              {
+                "species": "Beilschmiedia pendula",
+                "age_years": 149
+              },
+              {
+                "species": "Ocotea whitei",
+                "age_years": 85.8
+              },
+              {
+                "species": "Prioria copaifera",
+                "age_years": 148
+              },
+              {
+                "species": "Quararibea asterolepis",
+                "age_years": 165.4
+              },
+              {
+                "species": "Tetragastris panamensis",
+                "age_years": 189.6
+              },
+              {
+                "species": "Trichilia tuberculata",
+                "age_years": 200.6
+              }
+            ],
+            "reference_range_years": [
+              85.8,
+              200.6
+            ]
+          },
+          {
+            "height_m": 30,
+            "count": 516,
+            "age_scenarios_years": [
+              {
+                "species": "Alseis blackiana",
+                "age_years": 195
+              },
+              {
+                "species": "Beilschmiedia pendula",
+                "age_years": 152
+              },
+              {
+                "species": "Ocotea whitei",
+                "age_years": 88
+              },
+              {
+                "species": "Prioria copaifera",
+                "age_years": 150
+              },
+              {
+                "species": "Quararibea asterolepis",
+                "age_years": 169
+              },
+              {
+                "species": "Tetragastris panamensis",
+                "age_years": 195
+              },
+              {
+                "species": "Trichilia tuberculata",
+                "age_years": 205
+              }
+            ],
+            "reference_range_years": [
+              88,
+              205
+            ]
+          },
+          {
+            "height_m": 31,
+            "count": 276,
+            "age_scenarios_years": null
+          },
+          {
+            "height_m": 32,
+            "count": 382,
+            "age_scenarios_years": null
+          },
+          {
+            "height_m": 33,
+            "count": 218,
+            "age_scenarios_years": null
+          },
+          {
+            "height_m": 34,
+            "count": 341,
+            "age_scenarios_years": null
+          },
+          {
+            "height_m": 35,
+            "count": 146,
+            "age_scenarios_years": null
+          },
+          {
+            "height_m": 36,
+            "count": 152,
+            "age_scenarios_years": null
+          },
+          {
+            "height_m": 37,
+            "count": 31,
+            "age_scenarios_years": null
+          },
+          {
+            "height_m": 38,
+            "count": 13,
+            "age_scenarios_years": null
+          },
+          {
+            "height_m": 39,
+            "count": 14,
+            "age_scenarios_years": null
+          },
+          {
+            "height_m": 43,
+            "count": 1,
+            "age_scenarios_years": null
+          },
+          {
+            "height_m": 44,
+            "count": 1,
+            "age_scenarios_years": null
+          }
+        ]
+      },
+      "local_species_context": {
+        "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4246798/",
+        "locator": "Kitajima et al. 2005, estudio de cinco especies en la grúa del parque",
+        "documented": [
+          "Anacardium excelsum",
+          "Antirrhoea trichantha",
+          "Castilla elastica",
+          "Cecropia longipes",
+          "Luehea seemannii"
+        ],
+        "stand_age_reference_at_study_years": [
+          75,
+          150
+        ]
+      },
+      "individual_species_assignment": null,
+      "individual_age_assignment": null
+    }
+  ]
+}
