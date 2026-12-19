@@ -19,7 +19,7 @@
       ],
       "model_reference_species": "Inga (genus parameterization)",
       "species_identified": false,
-      "native_execution_run": 50124124878,
+      "native_execution_run": 50494215181,
       "original_revision": "e752e2024c420cb1f4518fcfc29010fa65670afd",
       "metrics": {
         "shade_fraction": {
@@ -61,7 +61,7 @@
       ],
       "model_reference_species": "Inga (genus parameterization)",
       "species_identified": false,
-      "native_execution_run": 50124124878,
+      "native_execution_run": 50494215181,
       "original_revision": "e752e2024c420cb1f4518fcfc29010fa65670afd",
       "metrics": {
         "shade_fraction": {
@@ -103,7 +103,7 @@
       ],
       "model_reference_species": "Erythrina poeppigiana (model reference)",
       "species_identified": false,
-      "native_execution_run": 50125186928,
+      "native_execution_run": 50494215181,
       "original_revision": "dbe67964825edffda1b42b4de2f05d38f37eedbe",
       "metrics": {
         "leaf_area_index": {
@@ -136,7 +136,7 @@
       ],
       "model_reference_species": "Erythrina poeppigiana (model reference)",
       "species_identified": false,
-      "native_execution_run": 50125186928,
+      "native_execution_run": 50494215181,
       "original_revision": "dbe67964825edffda1b42b4de2f05d38f37eedbe",
       "metrics": {
         "leaf_area_index": {
@@ -161,10 +161,10 @@
     }
   ],
   "inputs": {
-    "sv05-caf2021-simulation.json": "09c5b7fc9eb19df3b8ad408319faedb0c26358996fd55298ba89c578270fae17",
-    "sv05-dynacof-simulation.json": "0618ab7c15bed3ff8199df4270d555b71cbc4f19884038293b3d54e1ca46d118"
+    "sv05-caf2021-paired-simulation.json": "6ff45aba67292ec6f66ae1d770e8e6ff86ff880ce0f8bd6cd3c4f78895a9f66b",
+    "sv05-dynacof-paired-simulation.json": "d0bf8fa7744d7754241ec2ce70839ba90de7c0d3046adf446bd6d4133d1b5fbf"
   },
   "source_repository": "CarlosVargasM/DeltaX-CoffeeProbability",
-  "source_commit": "e625c096a460a262c1267e79555370f98409edce",
-  "evidence_status": "Published CoffeeProbability numeric summaries; native execution identifiers recorded by source. Individual historical simulation run artifacts not independently retrievable in this review."
+  "source_commit": "61f01e257e46ce2874055220447fc6d67b177ea3",
+  "evidence_status": "New native execution 50494215181; published CoffeeProbability summaries independently verified against checksummed daily CSV artifacts."
 }

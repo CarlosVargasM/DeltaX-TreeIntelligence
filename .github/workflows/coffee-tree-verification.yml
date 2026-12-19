@@ -18,10 +18,10 @@ jobs:
       - name: Reproduce coffee shade-only export using pinned published summaries
         run: |
           mkdir -p /tmp/coffee-reference
-          for file in sv05-caf2021-simulation.json sv05-dynacof-simulation.json; do
-            curl --fail --silent --show-error "https://raw.githubusercontent.com/CarlosVargasM/DeltaX-CoffeeProbability/e625c096a460a262c1267e79555370f98409edce/data/$file" -o "/tmp/coffee-reference/$file"
+          for file in sv05-caf2021-paired-simulation.json sv05-dynacof-paired-simulation.json; do
+            curl --fail --silent --show-error "https://raw.githubusercontent.com/CarlosVargasM/DeltaX-CoffeeProbability/61f01e257e46ce2874055220447fc6d67b177ea3/data/$file" -o "/tmp/coffee-reference/$file"
           done
-          python coffee_shade_models.py --caf /tmp/coffee-reference/sv05-caf2021-simulation.json --dyn /tmp/coffee-reference/sv05-dynacof-simulation.json --output /tmp/coffee-reference/derived.json
+          python coffee_shade_models.py --caf /tmp/coffee-reference/sv05-caf2021-paired-simulation.json --dyn /tmp/coffee-reference/sv05-dynacof-paired-simulation.json --output /tmp/coffee-reference/derived.json
           python - <<'PY'
           import json
           from pathlib import Path

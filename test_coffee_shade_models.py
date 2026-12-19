@@ -23,6 +23,14 @@ class ShadeModelTest(unittest.TestCase):
     def test_panama_excluded(self):
         self.caf["territory"]="PA-ANCON-01"
         with self.assertRaises(ValueError):derive(self.caf,self.dyn)
+    def test_full_sun_control_not_imported(self):
+        zero=copy.deepcopy(self.caf["results"][0]);zero["scenario"]="full_sun"
+        for x in zero["metrics"]:
+            for k in ("min","max","mean","last"):x[k]=0
+        self.caf["results"].append(zero)
+        self.assertEqual(len(derive(self.caf,self.dyn)["scenarios"]),2)
+        zero["metrics"][0]["max"]=.1
+        with self.assertRaises(ValueError):derive(self.caf,self.dyn)
     def test_unverified_rejected(self):
         self.dyn["results"][0]["metrics"][0]["finite_days"]=484
         with self.assertRaises(ValueError):derive(self.caf,self.dyn)

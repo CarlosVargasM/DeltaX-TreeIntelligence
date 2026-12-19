@@ -30,6 +30,12 @@ def derive(caf, dyn):
         if not doc.get("results"):raise ValueError("No native scenarios")
         keys=set()
         for r in doc["results"]:
+            if r.get("scenario","shade")=="full_sun":
+                # Only shade-tree scenarios are imported. Reject a mislabeled no-tree control.
+                index={m["variable"]:m for m in r["metrics"]}
+                if any(abs(index[field]["max"])>1e-9 for field in FIELDS[model]):raise ValueError("Nonzero tree output in full sun")
+                continue
+            if r.get("scenario","shade")!="shade":raise ValueError("Unknown scenario")
             if r["model"]!=model or r["days"]<=0:raise ValueError("Invalid model scenario")
             key=r["weather"]
             if key in keys:raise ValueError("Duplicate weather scenario")
@@ -59,8 +65,8 @@ def main():
     data=derive(json.loads(a.caf.read_text()),json.loads(a.dyn.read_text()))
     data["inputs"]={f.name:hashlib.sha256(f.read_bytes()).hexdigest() for f in (a.caf,a.dyn)}
     data["source_repository"]="CarlosVargasM/DeltaX-CoffeeProbability"
-    data["source_commit"]="e625c096a460a262c1267e79555370f98409edce"
-    data["evidence_status"]="Published CoffeeProbability numeric summaries; native execution identifiers recorded by source. Individual historical simulation run artifacts not independently retrievable in this review."
+    data["source_commit"]="61f01e257e46ce2874055220447fc6d67b177ea3"
+    data["evidence_status"]="New native execution 50494215181; published CoffeeProbability summaries independently verified against checksummed daily CSV artifacts."
     a.output.parent.mkdir(parents=True,exist_ok=True)
     a.output.write_text(json.dumps(data,indent=2,allow_nan=False,ensure_ascii=False)+"\n")
 if __name__=="__main__":main()
