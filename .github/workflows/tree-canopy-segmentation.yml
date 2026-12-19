@@ -1,30 +1,59 @@
-name: Panama exploratory crown segmentation
+name: Panama crown segmentation from permanent EarthEngine archive
 on:
   workflow_dispatch:
+  workflow_call:
   push:
     branches: [main]
-    paths: ['.github/workflows/tree-canopy-segmentation.yml']
+    paths: ['.github/workflows/tree-canopy-segmentation.yml','publish_trees.py','segment_canopy.py','audit_canopy.py','validate_candidates.py']
 permissions:
-  contents: read
-  actions: read
+  contents: write
+concurrency:
+  group: panama-tree-publication
+  cancel-in-progress: false
 jobs:
   segment:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
         with:
+          ref: main
+      - uses: actions/checkout@v4
+        with:
+          repository: CarlosVargasM/DeltaX-EarthEngine
+          ref: main
+          path: earthengine
           persist-credentials: false
+          sparse-checkout: |
+            data/chmv2/panama
+            scripts/chmv2_panama_archive.py
+            pilots/panama_nov2026.geojson
+          sparse-checkout-cone-mode: false
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: python -m pip install numpy scipy scikit-image pyproj affine
-      - name: Restore existing height SQL
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: gh run download 49799395769 --name canopy-panama-native-sql --dir archive
-      - run: python -u segment_canopy.py archive/canopy-panama.sqlite candidates
+      - name: Restore verified central archive
+        run: python earthengine/scripts/chmv2_panama_archive.py restore earthengine/data/chmv2/panama archive/canopy-panama.sqlite
+      - run: python -m pip install numpy scipy scikit-image==0.26.0 pyproj affine shapely
+      - name: Execute and audit the existing crown engine
+        run: |
+          python -u segment_canopy.py archive/canopy-panama.sqlite candidates
+          python -u audit_canopy.py archive/canopy-panama.sqlite canopy-statistics.json
+          python validate_candidates.py candidates earthengine/pilots/panama_nov2026.geojson candidate-audit.json
+          python publish_trees.py archive/canopy-panama.sqlite earthengine/data/chmv2/panama/manifest.json candidates canopy-statistics.json candidate-audit.json data/panama-tree-characterization-2026-12-17.json data/trees.json "$(git -C earthengine rev-parse HEAD)" --date "$(TZ=America/Santiago date +%F)"
+      - name: Publish audited result
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/trees.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Publish audited Panama crown candidates from EarthEngine"
+            git push origin HEAD:main
+          fi
       - uses: actions/upload-artifact@v4
         with:
           name: panama-exploratory-crown-candidates
-          path: candidates/
+          path: |
+            candidates/
+            canopy-statistics.json
+            candidate-audit.json
           if-no-files-found: error

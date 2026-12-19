@@ -31,7 +31,7 @@ def run(path,out):
             cell,_=geod.polygon_area_perimeter(lon,lat)
             area+=abs(cell)*c
         rows.append(dict(site=site,pixels=count,valid_pixels=valid,observed_ha=area/10000,min_height_m=lo,max_height_m=hi,mean_height_m=avg,p50_height_m=quantile(.5),p90_height_m=quantile(.9),height_histogram=hist,validated_tree_count=None))
-    report={"source":"Meta/WRI CHMv2","source_run":49799395769,"method":"native pixel histogram; geodesic cell areas; no tree classification or height cutoff","records":rows}
+    report={"source":"Meta/WRI CHMv2","archive_source":"DeltaX-EarthEngine","method":"native pixel histogram; geodesic cell areas; no tree classification or height cutoff","records":rows}
     Path(out).write_text(json.dumps(report,indent=2,allow_nan=False))
     print(json.dumps(report,allow_nan=False),flush=True)
 if __name__=="__main__":run(sys.argv[1],sys.argv[2])

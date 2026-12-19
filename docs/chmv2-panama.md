@@ -1,7 +1,6 @@
-# Fuente CHMv2 y alcance Panamá
+# CHMv2 Panamá — conexión a EarthEngine
 
-Fuente: https://registry.opendata.aws/dataforgood-fb-forestsv2/
-Prefijo público: s3://dataforgood-fb-data/forests/v2/global/dinov3_global_chm_v2_ml3/
-Licencia CC BY 4.0. Índice tiles.geojson y archivos COG chm/<quadkey>.tif. Alturas enteras en metros; EPSG:3857; espaciado nominal 1.2 m al ecuador; respetar máscara y fecha de observación. Usar ventanas raster y geometrías canónicas, no descargar mosaico global.
-Áreas: PA-PNM-01, PA-ANCON-01, PA-BIOMUSEO-01, identificadores confirmados en EarthEngine .github/workflows/panama-native-terrain.yml.
-Pendiente: recuperar polígonos exactos, comprobar intersección con índice y disponibilidad COG. No confundir identificación de territorio con disponibilidad de su geometría. No reactivar otros motores.
+Fuente permanente: https://github.com/CarlosVargasM/DeltaX-EarthEngine/tree/main/data/chmv2/panama.
+Meta/WRI CHMv2 CC BY 4.0; altura entera en metros, CRS EPSG:3857. La partición SQL incluye las tres geometrías operacionales PA-PNM-01, PA-ANCON-01 y PA-BIOMUSEO-01, las alturas nativas y su validez.
+El workflow restaura la base desde la rama principal de EarthEngine, verifica hashes, ejecuta el motor existente de segmentación y auditoría, y publica los resultados en `data/trees.json`. No depende de artefactos ni identificadores de ejecuciones. No obtiene datos satelitales del proveedor.
+Los máximos regionales son copas candidatas; no se confirma un censo físico ni se asignan especies o edades individuales.

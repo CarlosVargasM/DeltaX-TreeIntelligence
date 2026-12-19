@@ -1,30 +1,8 @@
-name: Panama canopy statistics from recovered SQL
+name: Panama tree analysis from central EarthEngine archive
 on:
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths: ['.github/workflows/tree-canopy-audit.yml']
 permissions:
-  contents: read
-  actions: read
+  contents: write
 jobs:
-  audit:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          persist-credentials: false
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.12'
-      - run: python -m pip install pyproj affine
-      - name: Restore existing numerical archive
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: gh run download 49799395769 --name canopy-panama-native-sql --dir archive
-      - run: python -u audit_canopy.py archive/canopy-panama.sqlite canopy-statistics.json
-      - uses: actions/upload-artifact@v4
-        with:
-          name: canopy-statistics
-          path: canopy-statistics.json
-          if-no-files-found: error
+  run-central-pipeline:
+    uses: ./.github/workflows/tree-canopy-segmentation.yml
