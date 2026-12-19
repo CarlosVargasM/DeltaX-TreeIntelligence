@@ -4,7 +4,7 @@ on:
   workflow_call:
   push:
     branches: [main]
-    paths: ['.github/workflows/tree-canopy-segmentation.yml','publish_trees.py','segment_canopy.py','audit_canopy.py','validate_candidates.py']
+    paths: ['.github/workflows/tree-canopy-segmentation.yml','publish_trees.py','publish_crowns.py','segment_canopy.py','audit_canopy.py','validate_candidates.py']
 permissions:
   contents: write
 concurrency:
@@ -40,11 +40,13 @@ jobs:
           python -u audit_canopy.py archive/canopy-panama.sqlite canopy-statistics.json
           python validate_candidates.py candidates earthengine/pilots/panama_nov2026.geojson candidate-audit.json
           python publish_trees.py archive/canopy-panama.sqlite earthengine/data/chmv2/panama/manifest.json candidates canopy-statistics.json candidate-audit.json data/panama-tree-characterization-2026-12-17.json data/trees.json "$(git -C earthengine rev-parse HEAD)" --date "$(TZ=America/Santiago date +%F)"
+          python publish_crowns.py candidates data/trees.json data/crowns
+          node --test tests/crowns-map.test.mjs
       - name: Publish audited result
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/trees.json
+          git add data/trees.json data/crowns/
           if ! git diff --cached --quiet; then
             git commit -m "Publish audited Panama crown candidates from EarthEngine"
             git push origin HEAD:main
