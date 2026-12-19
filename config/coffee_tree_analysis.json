@@ -24,9 +24,12 @@
     "altura y dimensiones",
     "sombra y cobertura"
   ],
-  "status": "inventory_export_implemented_not_tested_native_agroforestry_components_pending",
+  "status": "inventory_module_and_coffee_model_scenario_adapter_tested_locally",
   "automatic_satellite_download": false,
   "other_projects": "deferred",
   "inventory_module": "coffee_tree_inventory.py",
-  "shared_limitations_register": "https://github.com/CarlosVargasM/DeltaX-CoffeeProbability/blob/main/docs/implementation_limits.md"
+  "shared_limitations_register": "https://github.com/CarlosVargasM/DeltaX-CoffeeProbability/blob/main/docs/implementation_limits.md",
+  "scenario_adapter": "coffee_shade_models.py",
+  "scenario_output": "data/coffee-shade-models-sv05.json",
+  "notes": "Existing published source summaries; only model-derived tree variables. Native execution remains in primary CoffeeProbability. No calibrated count, species or alteration to Panama parks."
 }

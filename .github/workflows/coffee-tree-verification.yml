@@ -2,7 +2,7 @@ name: Coffee tree inventory verification
 on:
   push:
     branches: [main]
-    paths: ['.github/workflows/coffee-tree-verification.yml']
+    paths: ['.github/workflows/coffee-tree-verification.yml','coffee_shade_models.py','test_coffee_shade_models.py','data/coffee-shade-models-sv05.json']
   workflow_dispatch:
 permissions:
   contents: read
@@ -14,4 +14,17 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: python -m unittest -v test_coffee_tree_inventory
+      - run: python -m unittest -v test_coffee_tree_inventory test_coffee_shade_models
+      - name: Reproduce coffee shade-only export using pinned published summaries
+        run: |
+          mkdir -p /tmp/coffee-reference
+          for file in sv05-caf2021-simulation.json sv05-dynacof-simulation.json; do
+            curl --fail --silent --show-error "https://raw.githubusercontent.com/CarlosVargasM/DeltaX-CoffeeProbability/e625c096a460a262c1267e79555370f98409edce/data/$file" -o "/tmp/coffee-reference/$file"
+          done
+          python coffee_shade_models.py --caf /tmp/coffee-reference/sv05-caf2021-simulation.json --dyn /tmp/coffee-reference/sv05-dynacof-simulation.json --output /tmp/coffee-reference/derived.json
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          assert json.loads(Path("/tmp/coffee-reference/derived.json").read_text()) == json.loads(Path("data/coffee-shade-models-sv05.json").read_text())
+          print("Four modeled shade-tree scenarios match committed export; no Panama scope or inventories touched")
+          PY

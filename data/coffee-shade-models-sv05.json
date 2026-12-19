@@ -1,0 +1,170 @@
+{
+  "territory": "SV-05",
+  "status": "model_reference_scenarios_only",
+  "scope": "Coffee shade-tree component only; no Panama parks included; not observed counts or species",
+  "calibrated": false,
+  "inventory": {
+    "coffee_count": null,
+    "non_coffee_tree_count": null,
+    "species_confirmed": null
+  },
+  "scenarios": [
+    {
+      "model": "CAF2021 v1.1",
+      "weather": "sv05-weather-13.500,-88.125.csv",
+      "days": 485,
+      "period": [
+        "2025-01-01",
+        "2026-04-30"
+      ],
+      "model_reference_species": "Inga (genus parameterization)",
+      "species_identified": false,
+      "native_execution_run": 50124124878,
+      "original_revision": "e752e2024c420cb1f4518fcfc29010fa65670afd",
+      "metrics": {
+        "shade_fraction": {
+          "native_variable": "Shade_f",
+          "native_unit": "fraction",
+          "conversion_factor": 1,
+          "min": 0.03035241187263,
+          "max": 0.104347385676,
+          "mean": 0.05977181870728,
+          "last": 0.0663481862067
+        },
+        "aboveground_carbon_tC_ha": {
+          "native_variable": "CabgT_f",
+          "native_unit": "kgC/m²",
+          "conversion_factor": 10,
+          "min": 0.2015087306192,
+          "max": 0.5785931306947,
+          "mean": 0.36749085091,
+          "last": 0.533730512532
+        },
+        "total_tree_carbon_tC_ha": {
+          "native_variable": "CT_f",
+          "native_unit": "kgC/m²",
+          "conversion_factor": 10,
+          "min": 0.2801638204315,
+          "max": 0.8309763772252,
+          "mean": 0.5305857594426,
+          "last": 0.7970133035717
+        }
+      }
+    },
+    {
+      "model": "CAF2021 v1.1",
+      "weather": "sv05-weather-14.000,-88.125.csv",
+      "days": 485,
+      "period": [
+        "2025-01-01",
+        "2026-04-30"
+      ],
+      "model_reference_species": "Inga (genus parameterization)",
+      "species_identified": false,
+      "native_execution_run": 50124124878,
+      "original_revision": "e752e2024c420cb1f4518fcfc29010fa65670afd",
+      "metrics": {
+        "shade_fraction": {
+          "native_variable": "Shade_f",
+          "native_unit": "fraction",
+          "conversion_factor": 1,
+          "min": 0.03418915214617,
+          "max": 0.1043729542633,
+          "mean": 0.06282354630414,
+          "last": 0.07457211003974
+        },
+        "aboveground_carbon_tC_ha": {
+          "native_variable": "CabgT_f",
+          "native_unit": "kgC/m²",
+          "conversion_factor": 10,
+          "min": 0.2099716300351,
+          "max": 0.577329329778,
+          "mean": 0.37442221808669995,
+          "last": 0.5539604460481
+        },
+        "total_tree_carbon_tC_ha": {
+          "native_variable": "CT_f",
+          "native_unit": "kgC/m²",
+          "conversion_factor": 10,
+          "min": 0.28016326380830003,
+          "max": 0.8275930101135,
+          "mean": 0.5378779681575,
+          "last": 0.8207837039518
+        }
+      }
+    },
+    {
+      "model": "DynACof 1.5.1",
+      "weather": "sv05-weather-13.500,-88.125.csv",
+      "days": 485,
+      "period": [
+        "2025-01-01",
+        "2026-04-30"
+      ],
+      "model_reference_species": "Erythrina poeppigiana (model reference)",
+      "species_identified": false,
+      "native_execution_run": 50125186928,
+      "original_revision": "dbe67964825edffda1b42b4de2f05d38f37eedbe",
+      "metrics": {
+        "leaf_area_index": {
+          "native_variable": "LAI_Tree",
+          "native_unit": "m²/m²",
+          "conversion_factor": 1,
+          "min": 0.0003702127659574,
+          "max": 0.9990351299684,
+          "mean": 0.2113712557499,
+          "last": 0.5162762971868
+        },
+        "model_stocking_trees_ha": {
+          "native_variable": "Stocking_Tree",
+          "native_unit": "tree/m²",
+          "conversion_factor": 10000,
+          "min": 250,
+          "max": 250,
+          "mean": 250,
+          "last": 250
+        }
+      }
+    },
+    {
+      "model": "DynACof 1.5.1",
+      "weather": "sv05-weather-14.000,-88.125.csv",
+      "days": 485,
+      "period": [
+        "2025-01-01",
+        "2026-04-30"
+      ],
+      "model_reference_species": "Erythrina poeppigiana (model reference)",
+      "species_identified": false,
+      "native_execution_run": 50125186928,
+      "original_revision": "dbe67964825edffda1b42b4de2f05d38f37eedbe",
+      "metrics": {
+        "leaf_area_index": {
+          "native_variable": "LAI_Tree",
+          "native_unit": "m²/m²",
+          "conversion_factor": 1,
+          "min": 0.0003702127659574,
+          "max": 0.9774717080347,
+          "mean": 0.1957277426258,
+          "last": 0.527164834917
+        },
+        "model_stocking_trees_ha": {
+          "native_variable": "Stocking_Tree",
+          "native_unit": "tree/m²",
+          "conversion_factor": 10000,
+          "min": 250,
+          "max": 250,
+          "mean": 250,
+          "last": 250
+        }
+      }
+    }
+  ],
+  "inputs": {
+    "sv05-caf2021-simulation.json": "09c5b7fc9eb19df3b8ad408319faedb0c26358996fd55298ba89c578270fae17",
+    "sv05-dynacof-simulation.json": "0618ab7c15bed3ff8199df4270d555b71cbc4f19884038293b3d54e1ca46d118"
+  },
+  "source_repository": "CarlosVargasM/DeltaX-CoffeeProbability",
+  "source_commit": "e625c096a460a262c1267e79555370f98409edce",
+  "evidence_status": "Published CoffeeProbability numeric summaries; native execution identifiers recorded by source. Individual historical simulation run artifacts not independently retrievable in this review."
+}
