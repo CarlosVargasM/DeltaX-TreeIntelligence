@@ -35,6 +35,15 @@
       "url": "https://api.gbif.org/v1/occurrence/search",
       "role": "local occurrence context",
       "target_overlap": "query required"
+    },
+    {
+      "id": "pubplant",
+      "doi": "10.3389/fpls.2025.1603547",
+      "url": "https://www.plabipd.de/pubplant_main.html",
+      "role": "published plant genome bibliography, not individual species assignment",
+      "target_overlap": "none inferred",
+      "access": "public reference; official TSV via shared catalogue",
+      "interface": "https://carlosvargasm.github.io/DeltaX-NatureIntelligence/pubplant.html?project=TreeIntelligence"
     }
   ]
 }

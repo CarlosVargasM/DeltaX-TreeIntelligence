@@ -4,3 +4,6 @@ Keep all 10016 exploratory crown candidates. NASA AVUELO crown labels are from B
 ## Estado de clasificación individual
 
 PeopleOps conserva el adaptador original `vision/run.py` y el informe `research/colab-vision-validation.json`: inferencia SAM3 y DINOv3 comprobada sobre una fotografía pública, no sobre copas de Panamá; almacenamiento persistente de pesos no verificado. NatureIntelligence (antes Leaf) usa ese motor mediante `shared_vision.py` y GBIF únicamente para contexto taxonómico. Para aplicar a las copas de los parques se requieren pesos autorizados accesibles, imágenes de copa/hojas georreferenciadas, referencias botánicas compatibles y validación independiente. No se infiere especie por la altura CHMv2 ni por el escenario de edad. Cada registro de `data/crowns/` mantiene `species: null`, hasta contar con esa evidencia.
+
+## PubPlant
+[Consulta genómica compartida](https://carlosvargasm.github.io/DeltaX-NatureIntelligence/pubplant.html?project=TreeIntelligence): referencias de genomas publicados por especie, familia y fecha. No identifica copas ni modifica especies nulas, edades, biomasa o conteos. La fuente permanece independiente de GBIF y CHMv2.
