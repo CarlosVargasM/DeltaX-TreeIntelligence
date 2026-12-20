@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>DeltaX | Flora 3D</title>
+<style>
+:root{color-scheme:dark;--bg:#08130f;--panel:#101f19;--edge:#2a4035;--muted:#9db4a9;--ink:#edf6ef;--accent:#bcf576;font-family:system-ui,-apple-system,sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);min-height:100vh}header{padding:18px clamp(16px,4vw,45px);display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid var(--edge)}.logo{display:flex;gap:9px;align-items:center;font-size:19px;font-weight:760;letter-spacing:-.5px}.x{color:var(--accent);font-size:26px;line-height:1}a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}.back{font-size:13px}main{max-width:1440px;margin:auto;padding:clamp(14px,3vw,35px)}.heading{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:18px}h1{font-size:clamp(25px,4vw,42px);letter-spacing:-1.4px;line-height:1.1;margin:0 0 7px}p{margin:0}.sub{color:var(--muted);font-size:14px;line-height:1.55}.tag{font-size:11px;color:#bddfc4;border:1px solid #3b5947;padding:6px 9px;border-radius:5px;white-space:nowrap}.layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(240px,310px);gap:16px;align-items:start}.stage{position:relative;border:1px solid var(--edge);border-radius:14px;overflow:hidden;background:#0c1a15;min-width:0}.stage canvas{display:block;width:100%;height:clamp(350px,59vh,680px);touch-action:none;cursor:grab}.stage canvas:active{cursor:grabbing}.stage-top{position:absolute;top:14px;left:14px;right:14px;display:flex;justify-content:space-between;gap:10px;pointer-events:none}.stage-top span{background:#0a1713dd;border:1px solid #325344;padding:7px 10px;border-radius:5px;font:11px ui-monospace,monospace;color:#c1dec9}.controls{display:flex;align-items:center;flex-wrap:wrap;gap:9px;padding:14px;border-top:1px solid var(--edge);background:#101e19}.controls input[type=range]{flex:1;min-width:80px;width:100%;accent-color:var(--accent)}button,select{font:inherit;border:1px solid #385342;border-radius:7px;background:#182d22;color:var(--ink);padding:10px 12px;min-height:42px;cursor:pointer}button.primary{background:var(--accent);color:#132410;border-color:var(--accent);font-weight:750}button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid #eaffc8;outline-offset:3px}.panel{border:1px solid var(--edge);border-radius:14px;padding:18px;background:var(--panel);display:grid;gap:18px}.panel h2{font-size:14px;margin:0 0 8px;letter-spacing:.03em}.field{display:grid;gap:7px}.field label{font-size:12px;color:var(--muted)}.field select{width:100%}.stats{display:grid;gap:4px}.stat{display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid var(--edge);padding:11px 0;gap:8px}.stat span{color:var(--muted);font-size:12px}.stat strong{font-size:19px;font-variant-numeric:tabular-nums;white-space:nowrap}.options{display:grid;gap:10px;font-size:13px}.options input{accent-color:var(--accent)}.note{color:var(--muted);font-size:12px;line-height:1.6}.source{font-size:12px;line-height:1.6;color:var(--muted);overflow-wrap:anywhere}.hint{padding:10px 15px;color:var(--muted);font-size:11px;border-top:1px solid var(--edge)}.pct{font:12px ui-monospace,monospace;min-width:38px;text-align:right}
+@media(max-width:770px){.layout{grid-template-columns:1fr}.heading{align-items:flex-start;flex-direction:column;gap:5px}.stage canvas{height:clamp(340px,53vh,480px)}.panel{gap:12px}.controls{padding:10px}.hint{padding:8px 10px}.stage-top{top:9px;left:9px;right:9px}.stage-top span{font-size:10px;padding:6px}.logo{font-size:16px}}
+</style>
+</head>
+<body><header><div class="logo"><span class="x">✕</span> DeltaX <span style="color:var(--muted);font-weight:400">/ TreeIntelligence</span></div><a class="back" href="index.html">Volver al inventario</a></header>
+<main><div class="heading"><div><h1>Flora 3D</h1><p class="sub">Crecimiento voxel de una copa de referencia · Panamá</p></div><span class="tag">VISUALIZACIÓN PROCEDURAL</span></div>
+<div class="layout"><section class="stage" aria-label="Visor botánico tridimensional"><canvas id="scene" role="img" aria-label="Árbol tridimensional en crecimiento. Las dimensiones de referencia corresponden al parque seleccionado."></canvas><div class="stage-top"><span id="siteID">PA-ANCON-01</span><span id="phase">GERMINACIÓN</span></div><div class="controls"><button class="primary" id="play" aria-label="Pausar crecimiento">Pausar</button><button id="restart">Reiniciar</button><input id="timeline" type="range" min="0" max="1000" value="0" aria-label="Progreso de la animación"><span id="pct" class="pct">0%</span><button id="export">PNG</button></div><div class="hint">Arrastra para girar el modelo · usa el control de progreso para explorar cada etapa.</div></section>
+<aside class="panel"><div class="field"><label for="park">Territorio de referencia</label><select id="park"><option value="ancon">Cerro Ancón</option><option value="pnm">Parque Natural Metropolitano</option><option value="bio">Biomuseo y Parque</option></select></div><div><h2>Referencia de copas · CHMv2</h2><div class="stats"><div class="stat"><span>Altura mediana</span><strong id="height"></strong></div><div class="stat"><span>Diámetro equivalente mediano</span><strong id="diameter"></strong></div><div class="stat"><span>Copas candidatas</span><strong id="count"></strong></div></div><p class="note">Estadísticos territoriales consolidados, no mediciones de este árbol.</p></div>
+<div class="field"><label for="palette">Paleta luminosa</label><select id="palette"><option value="forest">Selva verde</option><option value="amber">Ámbar</option><option value="aqua">Turquesa</option></select></div><div class="options"><label><input id="boxes" type="checkbox" checked> Cajas de geometría 3D</label><label><input id="spin" type="checkbox" checked> Rotación automática</label><label><input id="glow" type="checkbox" checked> Resplandor</label></div><p class="note">Ramas, hojas, etapas y cajas son generadas por el modelo visual. No representan crecimiento botánico observado, especies identificadas, edad ni captura de carbono.</p><div class="source">Fuente de referencia: <a href="https://github.com/CarlosVargasM/DeltaX-TreeIntelligence/blob/main/data/trees.json" target="_blank" rel="noopener">TreeIntelligence / CHMv2</a><br>Corte consolidado: 19-12-2026.</div></aside></div></main>
+<script>
+"use strict";
+const refs={ancon:{id:"PA-ANCON-01",h:22,d:15.700981446462253,n:2377,seed:711},pnm:{id:"PA-PNM-01",h:26,d:16.250066811266365,n:7418,seed:139},bio:{id:"PA-BIOMUSEO-01",h:12,d:14.47644192910454,n:221,seed:299}};
+const palettes={forest:{wood:[31,122,114],leaf:[132,236,87],hot:[231,255,169],glow:"#88ec66"},amber:{wood:[157,95,45],leaf:[246,178,63],hot:[255,242,169],glow:"#ffc557"},aqua:{wood:[41,102,161],leaf:[48,224,199],hot:[193,255,244],glow:"#52f2e1"}};
+const $=id=>document.getElementById(id),canvas=$("scene"),ctx=canvas.getContext("2d"),fmt=(n,d=0)=>new Intl.NumberFormat("es-CL",{maximumFractionDigits:d,minimumFractionDigits:d}).format(n);
+let selected=refs.ancon,voxels=[],clusters=[],t=0,playing=!matchMedia("(prefers-reduced-motion: reduce)").matches,angle=.66,last=0,W=0,H=0,dpr=1,dirty=true,drag=null;
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));function rng(seed){return()=>{seed=Math.imul(1664525,seed)+1013904223|0;return(seed>>>0)/4294967296}}
+function build(ref){
+ const rngv=rng(ref.seed),cells=new Map(),rawGroups=[],s=.025;
+ const rand=(a,b)=>a+(b-a)*rngv();
+ function put(x,y,z,birth,type,r=1,group=-1){
+  let ix=Math.round(x/s),iy=Math.max(0,Math.round(y/s)),iz=Math.round(z/s),key=ix+","+iy+","+iz;
+  let old=cells.get(key);if(old&&old.type==="wood")return;
+  if(old&&type==="leaf"){old.birth=Math.min(old.birth,birth);return}
+  cells.set(key,{x:ix*s,y:iy*s,z:iz*s,birth:clamp(birth,0,.985),type,r,group,tint:rand(.70,1.16)});
+ }
+ function line(a,b,radius,at,bt){
+  const dist=Math.hypot(b.x-a.x,b.y-a.y,b.z-a.z),steps=Math.max(1,Math.ceil(dist/(s*.62)));
+  for(let i=0;i<=steps;i++){let f=i/steps,x=a.x+(b.x-a.x)*f,y=a.y+(b.y-a.y)*f,z=a.z+(b.z-a.z)*f,rad=Math.max(.5,radius*(1-f*.42));
+   for(let u=-Math.ceil(rad);u<=Math.ceil(rad);u++)for(let v=-Math.ceil(rad);v<=Math.ceil(rad);v++)if(u*u+v*v<=rad*rad+.3)put(x+u*s,y,z+v*s,at+(bt-at)*f,"wood");
+  }
+ }
+ function canopy(p,start,size){
+  const g=rawGroups.length;rawGroups.push({});
+  for(let j=0;j<78;j++){
+   const a=rand(0,Math.PI*2),u=rand(-1,1),r=Math.cbrt(rngv())*size;
+   const x=p.x+Math.cos(a)*Math.sqrt(1-u*u)*r,z=p.z+Math.sin(a)*Math.sqrt(1-u*u)*r,y=p.y+u*r*.62;
+   put(x,y,z,start+rand(0,.18),"leaf",rand(.8,1.14),g)
+  }
+ }
+ let base={x:0,y:0,z:0},p={x:.035,y:.22,z:-.015};
+ line(base,p,2.3,0,.22);const top={x:-.01,y:.61,z:.02};line(p,top,1.6,.22,.52);
+ const branchCount=9;
+ for(let j=0;j<branchCount;j++){
+  const a=j*2.399+rand(-.2,.2),sy=.32+j*.029,root={x:.025*(1-j/branchCount),y:sy,z:0},len=rand(.16,.29),end={x:Math.cos(a)*len,y:sy+rand(.16,.26),z:Math.sin(a)*len},b0=.28+j*.019,b1=b0+.19;
+  line(root,end,1.15,b0,b1);
+  for(let k=0;k<3;k++){
+   const ang=a+(k-1)*.8+rand(-.18,.18),reach=rand(.08,.19),tip={x:end.x+Math.cos(ang)*reach,y:end.y+rand(.06,.18),z:end.z+Math.sin(ang)*reach};
+   line(end,tip,.55,b1,b1+.12);canopy(tip,b1+.12,rand(.075,.115));
+  }
+ }
+ line(top,{x:0,y:.83,z:0},.7,.52,.71);canopy({x:0,y:.86,z:0},.72,.15);
+ let arr=[...cells.values()],maxY=Math.max(...arr.map(v=>v.y+s*.5)),rad=Math.max(...arr.map(v=>Math.max(Math.abs(v.x),Math.abs(v.z))+s*.5));
+ const sy=ref.h/maxY,sxz=ref.d/(2*rad);
+ voxels=arr.map(v=>({...v,x:v.x*sxz,y:v.y*sy+sy*s*.5,z:v.z*sxz,wx:s*sxz*v.r,wy:s*sy*v.r,wz:s*sxz*v.r,birth:v.birth}));
+ clusters=[];for(let i=0;i<rawGroups.length;i++){let a=voxels.filter(v=>v.group===i&&v.type==="leaf");if(a.length<5)continue;clusters.push({id:i+1,birth:Math.max(...a.map(v=>v.birth)),lo:[Math.min(...a.map(v=>v.x-v.wx/2)),Math.min(...a.map(v=>v.y-v.wy/2)),Math.min(...a.map(v=>v.z-v.wz/2))],hi:[Math.max(...a.map(v=>v.x+v.wx/2)),Math.max(...a.map(v=>v.y+v.wy/2)),Math.max(...a.map(v=>v.z+v.wz/2))]})}
+}
+function size(){const r=canvas.getBoundingClientRect();W=r.width;H=r.height;dpr=Math.min(2,devicePixelRatio||1);canvas.width=Math.round(W*dpr);canvas.height=Math.round(H*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);dirty=true}
+function render(){
+ const pal=palettes[$("palette").value],scale=Math.min(W*.78/(selected.d+3),H*.72/(selected.h+2)),cs=Math.cos(angle),sn=Math.sin(angle),e=.32,ce=Math.cos(e),se=Math.sin(e),baseY=H*.87;
+ const rot=(x,y,z)=>[x*cs-z*sn,y,x*sn+z*cs],proj=(x,y,z)=>{const a=rot(x,y,z);return [W*.5+scale*a[0],baseY-scale*(a[1]*ce-a[2]*se),a[1]*se+a[2]*ce]};
+ let bg=ctx.createLinearGradient(0,0,0,H);bg.addColorStop(0,"#071511");bg.addColorStop(.60,"#10271c");bg.addColorStop(1,"#07110e");ctx.fillStyle=bg;ctx.fillRect(0,0,W,H);
+ let gr=ctx.createRadialGradient(W*.5,H*.50,0,W*.5,H*.55,Math.max(W,H)*.55);gr.addColorStop(0,"#426d3e33");gr.addColorStop(1,"#07140e00");ctx.fillStyle=gr;ctx.fillRect(0,0,W,H);
+ function strokePath(points,col,width=1,closed=false){ctx.beginPath();points.forEach((p,i)=>i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]));if(closed)ctx.closePath();ctx.strokeStyle=col;ctx.lineWidth=width;ctx.stroke()}
+ const ground=selected.d*.72;for(let i=-5;i<=5;i++){const j=i*ground/5;strokePath([proj(-ground,0,j),proj(ground,0,j)],"#6d93733a",.7);strokePath([proj(j,0,-ground),proj(j,0,ground)],"#6d93733a",.7)}
+ ctx.save();ctx.translate(W*.5,baseY);ctx.scale(1,.28);let shadow=ctx.createRadialGradient(0,0,0,0,0,selected.d*scale*.52);shadow.addColorStop(0,"#000b");shadow.addColorStop(1,"#0000");ctx.fillStyle=shadow;ctx.beginPath();ctx.arc(0,0,selected.d*scale*.52,0,Math.PI*2);ctx.fill();ctx.restore();
+ const visible=voxels.filter(v=>v.birth<=t).map(v=>({v,depth:proj(v.x,v.y,v.z)[2]})).sort((a,b)=>a.depth-b.depth);
+ function cube(v){
+ const f=clamp((t-v.birth)/.035,.12,1),x=v.x,y=v.y,z=v.z,wx=v.wx*f*.47,wy=v.wy*f*.47,wz=v.wz*f*.47,ps=[];
+ for(const zz of [-1,1])for(const yy of [-1,1])for(const xx of [-1,1])ps.push(proj(x+xx*wx,y+yy*wy,z+zz*wz));
+ const rgb=v.type==="wood"?pal.wood:pal.leaf;
+ const tint=v.tint;const lit=(s)=>"rgb("+rgb.map((c,i)=>Math.round(clamp(c*tint*s+(v.type==="leaf"&&tint>1?pal.hot[i]*.08:0),0,255))).join(",")+")";
+ const faces=[[0,1,3,2,.82],[4,5,7,6,.82],[0,4,6,2,.66],[1,5,7,3,.66],[2,3,7,6,1.18]];
+ // only the visible vertical sides and the top; the camera is at positive depth and above.
+ const sideZ=cs>=0?1:0,sideX=sn>=0?3:2;
+ for(const i of [sideZ,sideX,4]){const q=faces[i];ctx.beginPath();for(let j=0;j<4;j++){const p=ps[q[j]];j?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1])}ctx.closePath();ctx.fillStyle=lit(q[4]);ctx.fill();}
+ }
+ if($("glow").checked){ctx.save();ctx.globalCompositeOperation="screen";ctx.globalAlpha=.20;ctx.fillStyle=pal.glow;for(const {v} of visible){if(v.type!=="leaf")continue;const p=proj(v.x,v.y,v.z),r=Math.max(2,v.wx*scale*1.35);ctx.beginPath();ctx.arc(p[0],p[1],r,0,Math.PI*2);ctx.fill()}ctx.restore()}
+ for(const v of visible)cube(v.v);
+ if($("boxes").checked){
+ const edges=[[0,1],[0,2],[0,4],[1,3],[1,5],[2,3],[2,6],[3,7],[4,5],[4,6],[5,7],[6,7]];
+ // Limit visual clutter: show every third generated cluster; no fabricated detection confidence.
+ for(const c of clusters.filter(c=>c.birth<=t&&c.id%(W<500?5:3)===1)){
+  const ps=[];for(const z of [c.lo[2],c.hi[2]])for(const y of [c.lo[1],c.hi[1]])for(const x of [c.lo[0],c.hi[0]])ps.push(proj(x,y,z));
+  for(const [a,b] of edges)strokePath([ps[a],ps[b]],"#d2fbac80",.65);
+  const p=ps[6];ctx.font="10px ui-monospace,monospace";ctx.fillStyle="#d7f7ba";ctx.fillText("C"+String(c.id).padStart(2,"0"),p[0]+3,p[1]-3);
+ }
+ const hline=[W-24,baseY-selected.h*scale*ce],gline=[W-24,baseY];strokePath([hline,gline],"#c6e5bf99",1);strokePath([[hline[0]-4,hline[1]],[hline[0]+4,hline[1]]],"#c6e5bf99",1);strokePath([[gline[0]-4,gline[1]],[gline[0]+4,gline[1]]],"#c6e5bf99",1);ctx.font="11px ui-monospace,monospace";ctx.fillStyle="#e7f5d4";ctx.textAlign=hline[0]>W*.55?"right":"left";ctx.fillText(fmt(selected.h)+" m ref.",hline[0]+(hline[0]>W*.55?-6:6),hline[1]-5);ctx.textAlign="left";
+ }
+ ctx.font="10px ui-monospace,monospace";ctx.fillStyle="#a2bbae";ctx.fillText("MODELO PROCEDURAL · CHMv2 / REF. TERRITORIAL",12,H-14);
+ $("timeline").value=Math.round(t*1000);$("pct").textContent=Math.round(t*100)+"%";$("phase").textContent=t<.2?"RETOÑO":t<.46?"TRONCO":t<.76?"RAMIFICACIÓN":t<.99?"COPA":"MODELO COMPLETO";dirty=false;
+}
+function updatePlay(){ $("play").textContent=playing?"Pausar":t>=1?"Repetir":"Continuar";$("play").setAttribute("aria-label",$("play").textContent+" crecimiento") }
+function changePark(){selected=refs[$("park").value];build(selected);$("siteID").textContent=selected.id;$("height").textContent=fmt(selected.h)+" m";$("diameter").textContent=fmt(selected.d,1)+" m";$("count").textContent=fmt(selected.n);t=matchMedia("(prefers-reduced-motion: reduce)").matches?1:0;playing=t<1;dirty=true;updatePlay()}
+function loop(now){let dt=last?Math.min(now-last,50):0;last=now;if(playing){t=Math.min(1,t+dt/9000);dirty=true;if(t>=1){playing=false;updatePlay()}}if($("spin").checked&&!drag&&!matchMedia("(prefers-reduced-motion: reduce)").matches){angle+=dt*.00016;dirty=true}if(dirty)render();requestAnimationFrame(loop)}
+$("park").addEventListener("change",changePark);$("play").onclick=()=>{if(t>=1)t=0;playing=!playing;dirty=true;updatePlay()};$("restart").onclick=()=>{t=0;playing=true;dirty=true;updatePlay()};$("timeline").oninput=e=>{t=Number(e.target.value)/1000;playing=false;dirty=true;updatePlay()};for(const id of ["palette","boxes","glow","spin"])$(id).onchange=()=>dirty=true;
+canvas.addEventListener("pointerdown",e=>{drag={x:e.clientX,angle};canvas.setPointerCapture(e.pointerId)});canvas.addEventListener("pointermove",e=>{if(drag){angle=drag.angle+(e.clientX-drag.x)*.009;dirty=true}});function release(){drag=null}canvas.addEventListener("pointerup",release);canvas.addEventListener("pointercancel",release);
+$("export").onclick=()=>{render();const a=document.createElement("a");a.download="DeltaX-Flora-"+selected.id+".png";a.href=canvas.toDataURL("image/png");a.click()};
+window.addEventListener("resize",size);changePark();if(matchMedia("(prefers-reduced-motion: reduce)").matches){t=1;playing=false;updatePlay()}size();requestAnimationFrame(loop);
+</script></body></html>
