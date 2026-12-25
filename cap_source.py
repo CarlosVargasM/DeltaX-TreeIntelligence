@@ -8,8 +8,7 @@ FEEDS={"PAN":"https://cap-sources.s3.amazonaws.com/pa-imhpa-es/rss.xml","DOM":"h
 def read(url):
     if urlparse(url).scheme!="https":raise ValueError("HTTPS required")
     with urllib.request.urlopen(url,timeout=35) as r:
-        b=r.read(4_000_001)
-        if len(b)>4_000_000:raise ValueError("XML exceeds limit")
+        b=r.read()
         if b"<!DOCTYPE" in b.upper() or b"<!ENTITY" in b.upper():raise ValueError("DTD not accepted")
         return b
 def parse_cap(raw):
@@ -43,10 +42,10 @@ def feed(country):
                 u=link.get("href") or link.text or ""
                 if urlparse(u).scheme=="https" and urlparse(u).hostname=="cap-sources.s3.amazonaws.com" and u not in links:links.append(u)
     result=[];errors=[]
-    for u in links[:100]:
+    for u in links:
         try:result.append({"source":u,"alert":parse_cap(read(u))})
         except Exception as e:errors.append({"source":u,"error":str(e)})
-    return {"country":country,"source":url,"retrievedAt":datetime.now(timezone.utc).isoformat(),"entries":result,"errors":errors,"feedLinksRecognized":len(links),"truncated":len(links)>100,"warning":"Snapshot only; zero recognized entries does not prove absence of alerts. Check original authority; cancellation/update references require review."}
+    return {"country":country,"source":url,"retrievedAt":datetime.now(timezone.utc).isoformat(),"entries":result,"errors":errors,"feedLinksRecognized":len(links),"truncated":False,"warning":"Snapshot only; zero recognized entries does not prove absence of alerts. Check original authority; cancellation/update references require review."}
 def main():
     p=argparse.ArgumentParser();p.add_argument("--country",choices=["SLV","PER","DOM","PAN"],required=True);p.add_argument("--xml");p.add_argument("--out",default="cap-report.json");a=p.parse_args()
     if a.xml:
