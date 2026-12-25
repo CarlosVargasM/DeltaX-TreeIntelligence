@@ -42,7 +42,7 @@ form.addEventListener('submit', async event => {
             cell.textContent = title;
             header.append(cell);
         }
-        for (const values of result.rows.slice(0, 500)) {
+        for (const values of result.rows) {
             const row = table.tBodies[0].insertRow();
             for (const value of values) {
                 row.insertCell().textContent = typeof value === 'number' ?
