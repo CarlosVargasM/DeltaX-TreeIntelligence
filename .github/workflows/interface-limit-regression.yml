@@ -1,0 +1,45 @@
+name: Interface limit regression
+on:
+  push:
+    paths:
+      - .github/workflows/interface-limit-regression.yml
+      - app.mjs
+      - DeltaX-Flora.html
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save playwright@1.56.1
+      - run: npx playwright install --with-deps chromium
+      - run: |
+          python3 -m http.server 8765 >/tmp/server.log 2>&1 &
+          node --input-type=module <<'JS'
+          import {chromium} from 'playwright';
+          import assert from 'node:assert/strict';
+          const b=await chromium.launch();
+          try{
+            const p=await b.newPage({reducedMotion:'reduce'});
+            await p.goto('http://localhost:8765/field.html');
+            const csv='territorio,amenaza,fecha,indicador,umbral,direccion,accion,fuente\n'+Array.from({length:501},(_,i)=>'T'+i+',lluvia,2026-12-24,5,4,superior,avisar,'+'a'.repeat(10000)).join('\n');
+            assert.ok(Buffer.byteLength(csv)>5000000);
+            await p.locator('#file').setInputFiles({name:'test.csv',mimeType:'text/csv',buffer:Buffer.from(csv)});
+            await p.locator('form').first().locator('button').click();
+            await p.waitForFunction(()=>document.querySelector('tbody').rows.length===501);
+            console.log('CSV bytes',Buffer.byteLength(csv),'rows',await p.locator('tbody tr').count());
+            for(const width of [390,1200]){
+              await p.setViewportSize({width,height:900});
+              await p.addInitScript(()=>{window.drawn=new Set();const orig=CanvasRenderingContext2D.prototype.fillText;CanvasRenderingContext2D.prototype.fillText=function(s,...args){if(/^C[0-9]+$/.test(s))window.drawn.add(s);return orig.call(this,s,...args)}});
+              await p.goto('http://localhost:8765/DeltaX-Flora.html');
+              await p.waitForFunction(()=>document.querySelector('#pct').textContent==='100%'&&window.drawn.size>0);
+              const counts=await p.evaluate(()=>({actual:window.drawn.size,expected:clusters.length}));
+              assert.equal(counts.actual,counts.expected);console.log('Flora',width,counts);
+            }
+          }finally{await b.close()}
+          JS
