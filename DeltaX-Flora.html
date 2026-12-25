@@ -85,8 +85,8 @@ function render(){
  for(const v of visible)cube(v.v);
  if($("boxes").checked){
  const edges=[[0,1],[0,2],[0,4],[1,3],[1,5],[2,3],[2,6],[3,7],[4,5],[4,6],[5,7],[6,7]];
- // Limit visual clutter: show every third generated cluster; no fabricated detection confidence.
- for(const c of clusters.filter(c=>c.birth<=t&&c.id%(W<500?5:3)===1)){
+ // Show every generated cluster when the boxes overlay is enabled.
+ for(const c of clusters.filter(c=>c.birth<=t)){
   const ps=[];for(const z of [c.lo[2],c.hi[2]])for(const y of [c.lo[1],c.hi[1]])for(const x of [c.lo[0],c.hi[0]])ps.push(proj(x,y,z));
   for(const [a,b] of edges)strokePath([ps[a],ps[b]],"#d2fbac80",.65);
   const p=ps[6];ctx.font="10px ui-monospace,monospace";ctx.fillStyle="#d7f7ba";ctx.fillText("C"+String(c.id).padStart(2,"0"),p[0]+3,p[1]-3);
